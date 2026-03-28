@@ -1,4 +1,3 @@
-
 class Address {
   Address({
     this.street,
@@ -7,7 +6,8 @@ class Address {
     this.state,
     this.zipCode,
     this.country,
-    this.landmark,});
+    this.landmark,
+  });
 
   Address.fromJson(dynamic json) {
     street = json['street'];
@@ -37,5 +37,4 @@ class Address {
     map['landmark'] = landmark;
     return map;
   }
-
 }

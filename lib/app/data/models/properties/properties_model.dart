@@ -2,17 +2,14 @@ import 'lists/pagination.dart';
 import 'data.dart';
 
 class PropertiesModel {
-  PropertiesModel({
-    this.success,
-    this.count,
-    this.pagination,
-    this.data
-  });
+  PropertiesModel({this.success, this.count, this.pagination, this.data});
 
   PropertiesModel.fromJson(dynamic json) {
     success = json['success'];
     count = json['count'];
-    pagination = json['pagination'] != null ? Pagination.fromJson(json['pagination']) : null;
+    pagination = json['pagination'] != null
+        ? Pagination.fromJson(json['pagination'])
+        : null;
     if (json['data'] != null) {
       data = [];
       json['data'].forEach((v) {

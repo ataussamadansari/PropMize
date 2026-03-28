@@ -36,16 +36,30 @@ class OverallStatsGrid extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(stat.label ?? 'N/A', style: TextStyle(fontSize: 13, color: Colors.grey[600])),
+            Text(
+              stat.label ?? 'N/A',
+              style: TextStyle(fontSize: 13, color: Colors.grey[600]),
+            ),
             const SizedBox(height: 8),
-            Text(stat.value ?? '0', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            Text(
+              stat.value ?? '0',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 4),
             Row(
               children: [
-                Icon(isUp ? Icons.arrow_upward : Icons.arrow_downward, color: trendColor, size: 14),
+                Icon(
+                  isUp ? Icons.arrow_upward : Icons.arrow_downward,
+                  color: trendColor,
+                  size: 14,
+                ),
                 Text(
                   stat.change ?? '0%',
-                  style: TextStyle(color: trendColor, fontSize: 12, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    color: trendColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),

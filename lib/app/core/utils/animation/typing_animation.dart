@@ -117,20 +117,13 @@ class _TypingAnimationState extends State<TypingAnimation>
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          displayText,
-          style: widget.style,
-          textAlign: widget.textAlign,
-        ),
+        Text(displayText, style: widget.style, textAlign: widget.textAlign),
         // This is the blinking cursor
         AnimatedOpacity(
           // Logic for cursor visibility
           opacity: _controller.isAnimating ? 1.0 : (_isTyping ? 1.0 : 0.0),
           duration: const Duration(milliseconds: 150),
-          child: Text(
-            '|',
-            style: widget.style,
-          ),
+          child: Text('|', style: widget.style),
         ),
       ],
     );
@@ -145,7 +138,6 @@ class _TypingAnimationState extends State<TypingAnimation>
     super.dispose();
   }
 }
-
 
 /*
 import 'package:flutter/material.dart';

@@ -32,8 +32,14 @@ class ContactView extends GetView<AllListingController> {
             const SizedBox(width: 12),
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: () => CommunicationHelper.openWhatsApp(contact.phone, message: "Hello, I am interested"),
-                icon: const Icon(FontAwesomeIcons.whatsapp, color: Colors.white),
+                onPressed: () => CommunicationHelper.openWhatsApp(
+                  contact.phone,
+                  message: "Hello, I am interested",
+                ),
+                icon: const Icon(
+                  FontAwesomeIcons.whatsapp,
+                  color: Colors.white,
+                ),
                 label: const Text("WhatsApp"),
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.teal),
               ),
@@ -42,14 +48,23 @@ class ContactView extends GetView<AllListingController> {
         ),
 
         const SizedBox(height: 8),
-        Text('Contact: ${contact.name} (${capitalize(contact.type)})', style: context.textTheme.bodySmall),
+        Text(
+          'Contact: ${contact.name} (${capitalize(contact.type)})',
+          style: context.textTheme.bodySmall,
+        ),
 
         const SizedBox(height: 8),
-        SizedBox(width: double.infinity, height: 32, child: ElevatedButton(onPressed: () {
-          controller.contactedSeller(property);
-        }, child: Text('Contact Seller')))
+        SizedBox(
+          width: double.infinity,
+          height: 32,
+          child: ElevatedButton(
+            onPressed: () {
+              controller.contactedSeller(property);
+            },
+            child: Text('Contact Seller'),
+          ),
+        ),
       ],
     );
   }
 }
-

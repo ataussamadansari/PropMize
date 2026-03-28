@@ -1,7 +1,5 @@
 class SellerDashboardModel {
-  SellerDashboardModel({
-      this.success, 
-      this.data,});
+  SellerDashboardModel({this.success, this.data});
 
   SellerDashboardModel.fromJson(dynamic json) {
     success = json['success'];
@@ -18,14 +16,10 @@ class SellerDashboardModel {
     }
     return map;
   }
-
 }
 
 class Data {
-  Data({
-      this.stats, 
-      this.recentLeads, 
-      this.topProperties,});
+  Data({this.stats, this.recentLeads, this.topProperties});
 
   Data.fromJson(dynamic json) {
     stats = json['stats'] != null ? Stats.fromJson(json['stats']) : null;
@@ -59,15 +53,10 @@ class Data {
     }
     return map;
   }
-
 }
 
 class TopProperties {
-  TopProperties({
-      this.id, 
-      this.title, 
-      this.views, 
-      this.leads,});
+  TopProperties({this.id, this.title, this.views, this.leads});
 
   TopProperties.fromJson(dynamic json) {
     id = json['id'];
@@ -88,31 +77,37 @@ class TopProperties {
     map['leads'] = leads;
     return map;
   }
-
 }
 
 class RecentLeads {
   RecentLeads({
-      this.buyerContact, 
-      this.conversion, 
-      this.id, 
-      this.property, 
-      this.buyer, 
-      this.seller, 
-      this.status, 
-      this.source, 
-      this.message, 
-      this.leadScore, 
-      this.priority, 
-      this.createdAt, 
-      this.updatedAt, 
-      this.v,});
+    this.buyerContact,
+    this.conversion,
+    this.id,
+    this.property,
+    this.buyer,
+    this.seller,
+    this.status,
+    this.source,
+    this.message,
+    this.leadScore,
+    this.priority,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
 
   RecentLeads.fromJson(dynamic json) {
-    buyerContact = json['buyerContact'] != null ? BuyerContact.fromJson(json['buyerContact']) : null;
-    conversion = json['conversion'] != null ? Conversion.fromJson(json['conversion']) : null;
+    buyerContact = json['buyerContact'] != null
+        ? BuyerContact.fromJson(json['buyerContact'])
+        : null;
+    conversion = json['conversion'] != null
+        ? Conversion.fromJson(json['conversion'])
+        : null;
     id = json['_id'];
-    property = json['property'] != null ? Property.fromJson(json['property']) : null;
+    property = json['property'] != null
+        ? Property.fromJson(json['property'])
+        : null;
     buyer = json['buyer'] != null ? Buyer.fromJson(json['buyer']) : null;
     seller = json['seller'];
     status = json['status'];
@@ -165,13 +160,10 @@ class RecentLeads {
     map['__v'] = v;
     return map;
   }
-
 }
 
 class Buyer {
-  Buyer({
-      this.id, 
-      this.name,});
+  Buyer({this.id, this.name});
 
   Buyer.fromJson(dynamic json) {
     id = json['_id'];
@@ -186,13 +178,10 @@ class Buyer {
     map['name'] = name;
     return map;
   }
-
 }
 
 class Property {
-  Property({
-      this.id, 
-      this.title,});
+  Property({this.id, this.title});
 
   Property.fromJson(dynamic json) {
     id = json['_id'];
@@ -207,12 +196,10 @@ class Property {
     map['title'] = title;
     return map;
   }
-
 }
 
 class Conversion {
-  Conversion({
-      this.isConverted,});
+  Conversion({this.isConverted});
 
   Conversion.fromJson(dynamic json) {
     isConverted = json['isConverted'];
@@ -224,13 +211,10 @@ class Conversion {
     map['isConverted'] = isConverted;
     return map;
   }
-
 }
 
 class BuyerContact {
-  BuyerContact({
-      this.phone, 
-      this.contactMethod,});
+  BuyerContact({this.phone, this.contactMethod});
 
   BuyerContact.fromJson(dynamic json) {
     phone = json['phone'];
@@ -245,14 +229,10 @@ class BuyerContact {
     map['contactMethod'] = contactMethod;
     return map;
   }
-
 }
 
 class Stats {
-  Stats({
-      this.totalProperties, 
-      this.totalViews, 
-      this.totalLeads,});
+  Stats({this.totalProperties, this.totalViews, this.totalLeads});
 
   Stats.fromJson(dynamic json) {
     totalProperties = json['totalProperties'];
@@ -270,5 +250,4 @@ class Stats {
     map['totalLeads'] = totalLeads;
     return map;
   }
-
 }

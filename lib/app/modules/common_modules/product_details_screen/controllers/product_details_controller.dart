@@ -10,148 +10,136 @@ import '../../../../data/services/like/like_services.dart';
 import '../../../../data/services/storage/storage_services.dart';
 import '../../auth_screen/views/auth_bottom_sheet.dart';
 
-class ProductDetailsController extends GetxController
-{
-    final PropertiesRepository _propertiesRepository = PropertiesRepository();
+class ProductDetailsController extends GetxController {
+  final PropertiesRepository _propertiesRepository = PropertiesRepository();
 
-    final LikeService likeService = Get.find<LikeService>();
-    final CurrentUserIdServices currentUserIdServices = Get.find<CurrentUserIdServices>();
+  final LikeService likeService = Get.find<LikeService>();
+  final CurrentUserIdServices currentUserIdServices =
+      Get.find<CurrentUserIdServices>();
 
-    // Reactive Variables
-    final productDetails = Rxn<PropertyByIdModel>();
-    final RxBool isLoading = false.obs;
-    final RxBool hasError = false.obs;
-    final RxString errorMessage = "".obs;
+  // Reactive Variables
+  final productDetails = Rxn<PropertyByIdModel>();
+  final RxBool isLoading = false.obs;
+  final RxBool hasError = false.obs;
+  final RxString errorMessage = "".obs;
 
-    var showFloatingContact = true.obs;
-    final contactKey = GlobalKey();
+  var showFloatingContact = true.obs;
+  final contactKey = GlobalKey();
 
-    final currentUserId = StorageServices.to.read("userId");
+  final currentUserId = StorageServices.to.read("userId");
 
-    // final RxBool isLiked = false.obs;
+  // final RxBool isLiked = false.obs;
 
-    late String productId;
+  late String productId;
 
-    PropertyByIdModel? get details => productDetails.value;
+  PropertyByIdModel? get details => productDetails.value;
 
-    bool get isLiked {
-        if (details?.data == null) return false;
-        return likeService.isLiked(details!.data!.id!);
+  bool get isLiked {
+    if (details?.data == null) return false;
+    return likeService.isLiked(details!.data!.id!);
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    productId = Get.parameters['id'] ?? '';
+    if (productId.isNotEmpty) {
+      getProductDetails(productId);
     }
 
-    @override
-    void onInit()
-    {
-        super.onInit();
-        productId = Get.parameters['id'] ?? '';
-        if (productId.isNotEmpty)
-        {
-            getProductDetails(productId);
-        }
+    ever(currentUserIdServices.userId, (_) {
+      getProductDetails(productId);
+    });
+  }
 
-        ever(currentUserIdServices.userId, (_){
-            getProductDetails(productId);
-        });
-    }
+  void getProductDetails(String id) async {
+    try {
+      isLoading.value = true;
+      hasError.value = false;
+      errorMessage.value = "";
 
+      final response = await _propertiesRepository.getPropertyById(id);
 
-    void getProductDetails(String id) async
-    {
-        try
-        {
-            isLoading.value = true;
-            hasError.value = false;
-            errorMessage.value = "";
-
-            final response = await _propertiesRepository.getPropertyById(id);
-
-            if (response.success && response.data != null)
-            {
-                productDetails.value = response.data;
-            }
-            else
-            {
-                hasError.value = true;
-                errorMessage.value = response.message;
-                AppHelpers.showSnackBar(title: "error", message: errorMessage.value, isError: true);
-            }
-        }
-        catch (e)
-        {
-            hasError.value = true;
-            errorMessage.value = e.toString();
-            AppHelpers.showSnackBar(title: "error", message: errorMessage.value, isError: true);
-        }
-        finally
-        {
-            isLoading.value = false;
-        }
-    }
-
-    // like-dislike
-    void toggleLike() async {
-        if (details?.data == null) return;
-        await likeService.toggleLike(details!.data!);
-    }
-
-    // Contact
-    void contact(String? phone) 
-    {
-        if (currentUserIdServices.userId.value == null)
-        {
-            AppHelpers.showSnackBar(
-                title: "Error",
-                message: "Please login to contact",
-                isError: true,
-                actionLabel: "Login",
-                onActionTap: () => showAuthBottomSheet()
-            );
-            return;
-        }
-        CommunicationHelper.makeCall(phone);
-    }
-
-    // WhatsApp
-    void whatsapp(String? phone) 
-    {
-        if (currentUserIdServices.userId.value == null)
-        {
-            AppHelpers.showSnackBar(
-                title: "Error",
-                message: "Please login to contact",
-                isError: true,
-                actionLabel: "Login",
-                onActionTap: () => showAuthBottomSheet()
-            );
-            return;
-        }
-        CommunicationHelper.openWhatsApp(phone);
-    }
-
-    // Bottom sheet
-    void showAuthBottomSheet() {
-        Get.bottomSheet(
-            AuthBottomSheet(),
-            isScrollControlled: true
+      if (response.success && response.data != null) {
+        productDetails.value = response.data;
+      } else {
+        hasError.value = true;
+        errorMessage.value = response.message;
+        AppHelpers.showSnackBar(
+          title: "error",
+          message: errorMessage.value,
+          isError: true,
         );
+      }
+    } catch (e) {
+      hasError.value = true;
+      errorMessage.value = e.toString();
+      AppHelpers.showSnackBar(
+        title: "error",
+        message: errorMessage.value,
+        isError: true,
+      );
+    } finally {
+      isLoading.value = false;
     }
+  }
 
-    bool userId() {
-        return currentUserId != null;
+  // like-dislike
+  void toggleLike() async {
+    if (details?.data == null) return;
+    await likeService.toggleLike(details!.data!);
+  }
+
+  // Contact
+  void contact(String? phone) {
+    if (currentUserIdServices.userId.value == null) {
+      AppHelpers.showSnackBar(
+        title: "Error",
+        message: "Please login to contact",
+        isError: true,
+        actionLabel: "Login",
+        onActionTap: () => showAuthBottomSheet(),
+      );
+      return;
     }
+    CommunicationHelper.makeCall(phone);
+  }
 
-    String get fullAddress
-    {
-        final addr = details?.data?.address;
-        if (addr == null) return "Address not available";
-
-        return [
-            addr.street,
-            addr.area,
-            addr.city,
-            addr.state,
-            addr.zipCode,
-            addr.country
-        ].where((e) => e != null && e.isNotEmpty).join(", ");
+  // WhatsApp
+  void whatsapp(String? phone) {
+    if (currentUserIdServices.userId.value == null) {
+      AppHelpers.showSnackBar(
+        title: "Error",
+        message: "Please login to contact",
+        isError: true,
+        actionLabel: "Login",
+        onActionTap: () => showAuthBottomSheet(),
+      );
+      return;
     }
+    CommunicationHelper.openWhatsApp(phone);
+  }
+
+  // Bottom sheet
+  void showAuthBottomSheet() {
+    Get.bottomSheet(AuthBottomSheet(), isScrollControlled: true);
+  }
+
+  bool userId() {
+    return currentUserId != null;
+  }
+
+  String get fullAddress {
+    final addr = details?.data?.address;
+    if (addr == null) return "Address not available";
+
+    return [
+      addr.street,
+      addr.area,
+      addr.city,
+      addr.state,
+      addr.zipCode,
+      addr.country,
+    ].where((e) => e != null && e.isNotEmpty).join(", ");
+  }
 }

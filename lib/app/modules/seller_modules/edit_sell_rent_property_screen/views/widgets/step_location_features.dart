@@ -13,78 +13,141 @@ class StepLocationFeatures extends GetView<EditSellRentPropertyController> {
     return Obx(() {
       final propertyType = controller.propertyType.value == 'Plot';
 
-        return Form(
-          key: controller.formKeys[1],
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomTextField(controller: controller.streetController, labelText: "Street", isRequired: true),
-                const SizedBox(height: 16),
-                CustomTextField(controller: controller.areaNameController, labelText: "Area", isRequired: true),
-                const SizedBox(height: 16),
-                CustomTextField(controller: controller.cityController, labelText: "City", isRequired: true),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(child: CustomTextField(controller: controller.stateController, labelText: "State", isRequired: true)),
-                    const SizedBox(width: 16),
-                    Expanded(child: CustomTextField(controller: controller.zipCodeController, labelText: "Zip Code", isRequired: true, isNumeric: true)),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                CustomTextField(controller: controller.countryController, labelText: "Country", isRequired: true),
-                const SizedBox(height: 16),
-                CustomTextField(controller: controller.landmarkController, labelText: "Landmark (optional)"),
-                const SizedBox(height: 24),
+      return Form(
+        key: controller.formKeys[1],
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomTextField(
+                controller: controller.streetController,
+                labelText: "Street",
+                isRequired: true,
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                controller: controller.areaNameController,
+                labelText: "Area",
+                isRequired: true,
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                controller: controller.cityController,
+                labelText: "City",
+                isRequired: true,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomTextField(
+                      controller: controller.stateController,
+                      labelText: "State",
+                      isRequired: true,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: CustomTextField(
+                      controller: controller.zipCodeController,
+                      labelText: "Zip Code",
+                      isRequired: true,
+                      isNumeric: true,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                controller: controller.countryController,
+                labelText: "Country",
+                isRequired: true,
+              ),
+              const SizedBox(height: 16),
+              CustomTextField(
+                controller: controller.landmarkController,
+                labelText: "Landmark (optional)",
+              ),
+              const SizedBox(height: 24),
 
-                AnimatedCrossFade(
-                    firstChild: SizedBox.shrink(),
-                    secondChild: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              AnimatedCrossFade(
+                firstChild: SizedBox.shrink(),
+                secondChild: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Divider(),
+                    const SizedBox(height: 16),
+                    Row(
                       children: [
-                        const Divider(),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Obx(() => CustomDropdownField<String>(
-                                labelText: "Facing",
-                                value: controller.facing.value,
-                                items: const ['North', 'South', 'East', 'West', 'North-East', 'North-West', 'South-East', 'South-West'],
-                                onChanged: (val) => controller.facing.value = val!,
-                              )),
+                        Expanded(
+                          child: Obx(
+                            () => CustomDropdownField<String>(
+                              labelText: "Facing",
+                              value: controller.facing.value,
+                              items: const [
+                                'North',
+                                'South',
+                                'East',
+                                'West',
+                                'North-East',
+                                'North-West',
+                                'South-East',
+                                'South-West',
+                              ],
+                              onChanged: (val) =>
+                                  controller.facing.value = val!,
                             ),
-                            const SizedBox(width: 16),
-                            Expanded(child: CustomTextField(controller: controller.flooringTypeController, labelText: "Flooring Type")),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: 16),
-                        CustomTextField(controller: controller.waterSupplyController, labelText: "Water Supply"),
-                        const SizedBox(height: 24),
-                        Text("Other Features", style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 8),
-                        _buildFeaturesCheckboxes(),
-                        Text("Select Amenities", style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 8),
-                        _buildAmenitiesCheckboxes(),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: CustomTextField(
+                            controller: controller.flooringTypeController,
+                            labelText: "Flooring Type",
+                          ),
+                        ),
                       ],
                     ),
-                    crossFadeState: propertyType ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-                    duration: const Duration(milliseconds: 300),
+                    const SizedBox(height: 16),
+                    CustomTextField(
+                      controller: controller.waterSupplyController,
+                      labelText: "Water Supply",
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      "Other Features",
+                      style: context.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _buildFeaturesCheckboxes(),
+                    Text(
+                      "Select Amenities",
+                      style: context.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _buildAmenitiesCheckboxes(),
+                  ],
                 ),
-              ],
-            ),
+                crossFadeState: propertyType
+                    ? CrossFadeState.showFirst
+                    : CrossFadeState.showSecond,
+                duration: const Duration(milliseconds: 300),
+              ),
+            ],
           ),
-        );
-      }
-    );
+        ),
+      );
+    });
   }
 
   Widget _buildFeaturesCheckboxes() {
     return Obx(
-          () => Wrap(
+      () => Wrap(
         spacing: 8.0,
         runSpacing: 4.0,
         children: [
@@ -106,7 +169,7 @@ class StepLocationFeatures extends GetView<EditSellRentPropertyController> {
   // UPDATED: This now uses the new list-based logic
   Widget _buildAmenitiesCheckboxes() {
     return Obx(
-          () => Wrap(
+      () => Wrap(
         spacing: 16.0,
         runSpacing: 0,
         // Loop through the list of available amenities from the controller
@@ -163,7 +226,6 @@ class StepLocationFeatures extends GetView<EditSellRentPropertyController> {
       ],
     );
   }
-
 
   Widget _buildCheckbox(String title, RxBool value) {
     return Row(

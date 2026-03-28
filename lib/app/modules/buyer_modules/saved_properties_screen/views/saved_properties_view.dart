@@ -7,133 +7,131 @@ import '../controllers/saved_properties_controller.dart';
 import '../../../../global_widgets/shimmer/shimmer_loader.dart';
 
 class SavedPropertiesView extends GetView<SavedPropertiesController> {
-    const SavedPropertiesView({super.key});
+  const SavedPropertiesView({super.key});
 
-    @override
-    Widget build(BuildContext context) {
-        return Scaffold(
-            body: Obx(() {
-                // Show loading indicator when initially loading
-                if (controller.isLoading.value && controller.properties.isEmpty) {
-                    if (controller.isLoading.value && controller.properties.isEmpty) {
-                        return ListView.builder(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                            itemCount: 5,
-                            itemBuilder: (context, index) => const ShimmerLoader(),
-                        );
-                    }
-                }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Obx(() {
+        // Show loading indicator when initially loading
+        if (controller.isLoading.value && controller.properties.isEmpty) {
+          if (controller.isLoading.value && controller.properties.isEmpty) {
+            return ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              itemCount: 5,
+              itemBuilder: (context, index) => const ShimmerLoader(),
+            );
+          }
+        }
 
-                // Show error state
-                if (controller.hasError.value) {
-                    return Center(
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                                const Icon(
-                                    Icons.error_outline,
-                                    size: 64,
-                                    color: Colors.grey,
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                    controller.errorMessage.value,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 16,
-                                    ),
-                                ),
-                                const SizedBox(height: 16),
-                                ElevatedButton(
-                                    onPressed: controller.loadLikedProperties,
-                                    child: const Text('Try Again'),
-                                ),
-                            ],
-                        ),
-                    );
-                }
+        // Show error state
+        if (controller.hasError.value) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.error_outline, size: 64, color: Colors.grey),
+                const SizedBox(height: 16),
+                Text(
+                  controller.errorMessage.value,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.grey, fontSize: 16),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: controller.loadLikedProperties,
+                  child: const Text('Try Again'),
+                ),
+              ],
+            ),
+          );
+        }
 
-                if(!controller.isUserAuthenticated) {
-                    return NotLoggedScreen(
-                        imgUrl: 'assets/images/image_3.jpg',
-                        heading: 'Get started',
-                        message: 'Keep track of all the properties you’ve saved.',
-                        onPressed: () => controller.showAuthBottomSheet(),
-                    );
-                }
+        if (!controller.isUserAuthenticated) {
+          return NotLoggedScreen(
+            imgUrl: 'assets/images/image_3.jpg',
+            heading: 'Get started',
+            message: 'Keep track of all the properties you’ve saved.',
+            onPressed: () => controller.showAuthBottomSheet(),
+          );
+        }
 
-                // Show empty state
-                if (controller.isUserAuthenticated && controller.properties.isEmpty) {
-                    return Center(
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                                SvgPicture.asset(
-                                    'assets/icons/404 Error-cuate.svg',
-                                    width: 300,
-                                    height: 300,
-                                ),
-                                Text(
-                                    'No Saved Properties',
-                                    style: context.textTheme.headlineSmall?.copyWith(
-                                        color: Colors.grey,
-                                    ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                    'Properties you like will appear here',
-                                    style: context.textTheme.bodyMedium?.copyWith(
-                                        color: Colors.grey,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                ),
-                            ],
-                        ),
-                    );
-                }
-
-                // Show properties list with load more functionality
-                return RefreshIndicator(
-                    onRefresh: () async {
-                        await controller.refreshProperties();
-                    },
-                  child: NotificationListener<ScrollNotification>(
-                      onNotification: (scrollNotification) {
-                          if (scrollNotification is ScrollEndNotification &&
-                              scrollNotification.metrics.pixels ==
-                                  scrollNotification.metrics.maxScrollExtent &&
-                              controller.hasMore.value) {
-                              controller.loadMoreProperties();
-                          }
-                          return false;
-                      },
-                      child: ListView.builder(
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                          itemCount: controller.properties.length + (controller.hasMore.value ? 1 : 0),
-                          itemBuilder: (context, index) {
-                              // Load more indicator
-                              if (index == controller.properties.length) {
-                                  return const Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 16.0),
-                                      child: Center(
-                                          child: CircularProgressIndicator(),
-                                      ),
-                                  );
-                              }
-
-                              final property = controller.properties[index];
-
-                              return PropertyCardWidget(property: property, controller: controller);
-                          },
-                      ),
+        // Show empty state
+        if (controller.isUserAuthenticated && controller.properties.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/404 Error-cuate.svg',
+                  width: 300,
+                  height: 300,
+                ),
+                Text(
+                  'No Saved Properties',
+                  style: context.textTheme.headlineSmall?.copyWith(
+                    color: Colors.grey,
                   ),
-                );
-            }),
-        );
-    }
-}
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Properties you like will appear here',
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: Colors.grey,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          );
+        }
 
+        // Show properties list with load more functionality
+        return RefreshIndicator(
+          onRefresh: () async {
+            await controller.refreshProperties();
+          },
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (scrollNotification) {
+              if (scrollNotification is ScrollEndNotification &&
+                  scrollNotification.metrics.pixels ==
+                      scrollNotification.metrics.maxScrollExtent &&
+                  controller.hasMore.value) {
+                controller.loadMoreProperties();
+              }
+              return false;
+            },
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
+              itemCount:
+                  controller.properties.length +
+                  (controller.hasMore.value ? 1 : 0),
+              itemBuilder: (context, index) {
+                // Load more indicator
+                if (index == controller.properties.length) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.0),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+
+                final property = controller.properties[index];
+
+                return PropertyCardWidget(
+                  property: property,
+                  controller: controller,
+                );
+              },
+            ),
+          ),
+        );
+      }),
+    );
+  }
+}
 
 /*
 import 'package:flutter/material.dart';

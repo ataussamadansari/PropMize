@@ -1,13 +1,7 @@
-class Leads
-{
-  Leads({
-    this.id,
-    this.buyer,
-    this.status,
-    this.createdAt});
+class Leads {
+  Leads({this.id, this.buyer, this.status, this.createdAt});
 
-  Leads.fromJson(dynamic json)
-  {
+  Leads.fromJson(dynamic json) {
     id = json['_id'];
     // buyer = json['buyer'] != null ? Buyer.fromJson(json['buyer']) : null;
     buyer = json['buyer'];
@@ -19,8 +13,7 @@ class Leads
   String? status;
   String? createdAt;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['_id'] = id;
     /*if (buyer != null)
@@ -32,5 +25,4 @@ class Leads
     map['createdAt'] = createdAt;
     return map;
   }
-
 }

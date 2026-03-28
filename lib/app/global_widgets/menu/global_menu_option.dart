@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../modules/buyer_modules/assistant_chat_screen/controllers/assistant_chat_controller.dart';
 
-enum GlobalMenuOption {
-  newChat, clearChat, history, helpSupport, settings
-}
+enum GlobalMenuOption { newChat, clearChat, history, helpSupport, settings }
 
 class GlobalPopupMenuBtn extends GetView<AssistantChatController> {
   final Function(GlobalMenuOption) onSelected;
@@ -46,13 +44,10 @@ class GlobalPopupMenuBtn extends GetView<AssistantChatController> {
                 leading: const Icon(Icons.history),
                 title: const Text("History"),
                 onTap: () {
-                  Future.delayed(
-                    const Duration(milliseconds: 0),
-                        () {
-                      controller.globalKey.currentState?.openEndDrawer();
-                      controller.loadChatHistory(); // Load chats
-                    },
-                  );
+                  Future.delayed(const Duration(milliseconds: 0), () {
+                    controller.globalKey.currentState?.openEndDrawer();
+                    controller.loadChatHistory(); // Load chats
+                  });
                 },
               ),
             ),
@@ -83,7 +78,6 @@ class GlobalPopupMenuBtn extends GetView<AssistantChatController> {
     );
   }
 }
-
 
 /*
 import 'package:flutter/material.dart';

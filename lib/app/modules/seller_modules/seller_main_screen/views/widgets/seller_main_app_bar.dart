@@ -5,75 +5,66 @@ import 'package:get/get.dart';
 import '../../../../common_modules/notification_screen/controllers/v1/notification_controller.dart';
 import '../../controllers/seller_main_controller.dart';
 
-class SellerMainAppBar extends GetView<SellerMainController> implements PreferredSizeWidget
-{
+class SellerMainAppBar extends GetView<SellerMainController>
+    implements PreferredSizeWidget {
   const SellerMainAppBar({super.key});
 
   @override
-  Widget build(BuildContext context)
-  {
-    final NotificationController notificationController = Get.find<NotificationController>();
+  Widget build(BuildContext context) {
+    final NotificationController notificationController =
+        Get.find<NotificationController>();
     return AppBar(
-        elevation: 0, // Remove shadow
-        scrolledUnderElevation: 0, // Remove elevation when scrolled
+      elevation: 0, // Remove shadow
+      scrolledUnderElevation: 0, // Remove elevation when scrolled
 
-        title: Row(
-            children: [
-              Image.asset('assets/images/logo.png', width: 40),
-              const SizedBox(width: 8),
-              const Text('PropMize')
-            ]
+      title: Row(
+        children: [
+          Image.asset('assets/images/logo.png', width: 40),
+          const SizedBox(width: 8),
+          const Text('PropMize'),
+        ],
+      ),
+      actions: [
+        // Notification Icon with Badge
+        Obx(() {
+          final unreadCount = notificationController.unreadCount.value;
+
+          return badges.Badge(
+            position: badges.BadgePosition.topEnd(top: 5, end: 5),
+            badgeContent: Text(
+              unreadCount > 99 ? '99+' : unreadCount.toString(),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            showBadge: unreadCount > 0,
+            badgeStyle: badges.BadgeStyle(
+              badgeColor: Colors.red.shade500,
+              padding: const EdgeInsets.all(5),
+              borderSide: const BorderSide(color: Colors.white, width: 1.5),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: IconButton(
+              onPressed: () {
+                controller.gotoNotificationScreen();
+              },
+              icon: const Icon(FontAwesomeIcons.bell),
+              tooltip: 'Notifications',
+            ),
+          );
+        }),
+
+        IconButton(
+          onPressed: () {
+            if (controller.globalKey.currentState != null) {
+              controller.globalKey.currentState!.openEndDrawer();
+            }
+          },
+          icon: const Icon(FontAwesomeIcons.barsStaggered),
         ),
-        actions: [
-          // Notification Icon with Badge
-          Obx(()
-          {
-            final unreadCount = notificationController.unreadCount.value;
-
-            return badges.Badge(
-                position: badges.BadgePosition.topEnd(top: 5, end: 5),
-                badgeContent: Text(
-                    unreadCount > 99
-                        ? '99+'
-                        : unreadCount.toString(),
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold
-                    )
-                ),
-                showBadge: unreadCount > 0,
-                badgeStyle: badges.BadgeStyle(
-                    badgeColor: Colors.red.shade500,
-                    padding: const EdgeInsets.all(5),
-                    borderSide: const BorderSide(color: Colors.white, width: 1.5),
-                    borderRadius: BorderRadius.circular(10)
-                ),
-                child: IconButton(
-                    onPressed: ()
-                    {
-                      controller.gotoNotificationScreen();
-                    },
-                    icon: const Icon(
-                        FontAwesomeIcons.bell
-                    ),
-                    tooltip: 'Notifications'
-                )
-            );
-          }
-          ),
-
-           IconButton(
-                onPressed: ()
-                {
-                  if (controller.globalKey.currentState != null)
-                  {
-                    controller.globalKey.currentState!.openEndDrawer();
-                  }
-                },
-                icon: const Icon(FontAwesomeIcons.barsStaggered)
-            )
-        ]
+      ],
     );
   }
 

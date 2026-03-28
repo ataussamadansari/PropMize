@@ -18,7 +18,6 @@ class FadeScaleAnimation extends StatefulWidget {
     this.autoPlay = true,
   });
 
-
   @override
   State<FadeScaleAnimation> createState() => _FadeScaleAnimationState();
 }
@@ -32,26 +31,17 @@ class _FadeScaleAnimationState extends State<FadeScaleAnimation>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      duration: widget.duration,
-      vsync: this,
-    );
+    _controller = AnimationController(duration: widget.duration, vsync: this);
 
     _opacity = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: widget.curve,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: widget.curve));
 
     _scale = Tween<double>(
       begin: widget.beginScale,
       end: widget.endScale,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: widget.curve,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: widget.curve));
 
     if (widget.autoPlay) {
       _controller.forward();
@@ -69,10 +59,7 @@ class _FadeScaleAnimationState extends State<FadeScaleAnimation>
       builder: (context, child) {
         return Opacity(
           opacity: _opacity.value,
-          child: Transform.scale(
-            scale: _scale.value,
-            child: widget.child,
-          ),
+          child: Transform.scale(scale: _scale.value, child: widget.child),
         );
       },
     );

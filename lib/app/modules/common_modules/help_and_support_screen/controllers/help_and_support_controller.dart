@@ -40,38 +40,42 @@ class HelpAndSupportController extends GetxController {
   final List<Map<String, dynamic>> faqs = [
     {
       'question': 'How to buy property through Propmize?',
-      'answer': 'You can browse properties, contact sellers directly, and use our verification services to ensure safe transactions.',
+      'answer':
+          'You can browse properties, contact sellers directly, and use our verification services to ensure safe transactions.',
     },
     {
       'question': 'Is property verification available?',
-      'answer': 'Yes, we provide complete property verification including legal documents, title check, and physical inspection.',
+      'answer':
+          'Yes, we provide complete property verification including legal documents, title check, and physical inspection.',
     },
     {
       'question': 'What are the payment methods?',
-      'answer': 'We support multiple payment methods including bank transfer, UPI, and secure escrow services.',
+      'answer':
+          'We support multiple payment methods including bank transfer, UPI, and secure escrow services.',
     },
     {
       'question': 'How to list my property for sale?',
-      'answer': 'Simply create an account, click on "Sell Property", fill the details, and upload photos. Our team will verify and list it.',
+      'answer':
+          'Simply create an account, click on "Sell Property", fill the details, and upload photos. Our team will verify and list it.',
     },
   ];
 
   void contactSupport(String method, String value) {
     switch (method) {
       case 'call':
-      // Implement phone call
+        // Implement phone call
         Get.snackbar('Call Support', 'Calling $value');
         break;
       case 'email':
-      // Implement email
+        // Implement email
         Get.snackbar('Email Support', 'Opening email app for $value');
         break;
       case 'whatsapp':
-      // Implement WhatsApp
+        // Implement WhatsApp
         Get.snackbar('WhatsApp Support', 'Opening WhatsApp for $value');
         break;
       case 'location':
-      // Implement maps
+        // Implement maps
         Get.snackbar('Office Location', 'Opening maps for office location');
         break;
     }

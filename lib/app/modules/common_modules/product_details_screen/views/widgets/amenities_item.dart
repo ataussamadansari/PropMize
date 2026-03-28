@@ -15,7 +15,10 @@ class AmenitiesItem extends StatelessWidget {
       padding: const EdgeInsets.all(12.0),
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
       decoration: BoxDecoration(
-        border: Border.all(color: context.theme.colorScheme.surfaceContainerHighest, width: 1),
+        border: Border.all(
+          color: context.theme.colorScheme.surfaceContainerHighest,
+          width: 1,
+        ),
         borderRadius: BorderRadius.circular(8.0),
         color: context.theme.cardColor,
       ),
@@ -68,7 +71,10 @@ class AmenitiesSubItem extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8.0),
       decoration: BoxDecoration(
-        border: Border.all(color: context.theme.colorScheme.surfaceContainerHighest, width: 1),
+        border: Border.all(
+          color: context.theme.colorScheme.surfaceContainerHighest,
+          width: 1,
+        ),
         borderRadius: BorderRadius.circular(8.0),
         color: context.theme.cardColor,
       ),
@@ -77,17 +83,13 @@ class AmenitiesSubItem extends StatelessWidget {
           Icon(displayIcon, size: 32, color: Colors.blue),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              title ?? "",
-              style: context.textTheme.bodyMedium,
-            ),
+            child: Text(title ?? "", style: context.textTheme.bodyMedium),
           ),
         ],
       ),
     );
   }
 }
-
 
 /*class AmenitiesSubItem extends StatelessWidget {
   final String? title;
@@ -118,8 +120,6 @@ class AmenitiesSubItem extends StatelessWidget {
     );
   }
 }*/
-
-
 
 /*
 import 'package:flutter/material.dart';

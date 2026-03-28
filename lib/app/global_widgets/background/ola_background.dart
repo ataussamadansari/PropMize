@@ -32,7 +32,7 @@ class OlaBackground extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  primaryColor.withValues(alpha:  0.05),
+                  primaryColor.withValues(alpha: 0.05),
                   primaryColor.withValues(alpha: 0.02),
                   Colors.white,
                   primaryColor.withValues(alpha: 0.03),
@@ -180,10 +180,7 @@ class OlaBackground extends StatelessWidget {
               child: Container(
                 width: size,
                 height: size,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: color,
-                ),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: color),
               ),
             ),
           );

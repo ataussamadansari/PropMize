@@ -1,6 +1,4 @@
-
-class Seller
-{
+class Seller {
   Seller({
     this.id,
     this.name,
@@ -11,8 +9,7 @@ class Seller
     // this.isPhoneVerified,
   });
 
-  Seller.fromJson(dynamic json)
-  {
+  Seller.fromJson(dynamic json) {
     id = json['_id'];
     name = json['name'];
     email = json['email'];
@@ -29,8 +26,7 @@ class Seller
   // bool? isEmailVerified;
   // bool? isPhoneVerified;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['_id'] = id;
     map['name'] = name;
@@ -41,5 +37,4 @@ class Seller
     // map['isPhoneVerified'] = isPhoneVerified;
     return map;
   }
-
 }

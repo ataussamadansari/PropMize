@@ -1,10 +1,5 @@
-
 class RelatedProperties {
-  RelatedProperties({
-    this.id,
-    this.title,
-    this.price,
-    this.images,});
+  RelatedProperties({this.id, this.title, this.price, this.images});
 
   RelatedProperties.fromJson(dynamic json) {
     id = json['_id'];
@@ -25,5 +20,4 @@ class RelatedProperties {
     map['images'] = images;
     return map;
   }
-
 }

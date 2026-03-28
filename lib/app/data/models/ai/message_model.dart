@@ -12,10 +12,7 @@ class MessageModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'success': success,
-      'data': data?.toJson(),
-    };
+    return {'success': success, 'data': data?.toJson()};
   }
 }
 
@@ -31,9 +28,7 @@ class Data {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'chat': chat?.toJson(),
-    };
+    return {'chat': chat?.toJson()};
   }
 }
 
@@ -63,7 +58,6 @@ class AiMetadata {
     };
   }
 }
-
 
 class Chat {
   final Context? context;
@@ -98,13 +92,17 @@ class Chat {
 
   factory Chat.fromJson(Map<String, dynamic> json) {
     return Chat(
-      context: json['context'] != null ? Context.fromJson(json['context']) : null,
+      context: json['context'] != null
+          ? Context.fromJson(json['context'])
+          : null,
       id: json['_id'],
       user: json['user'],
       sessionId: json['sessionId'],
       title: json['title'],
       messages: json['messages'] != null
-          ? List<ChatMessage>.from(json['messages'].map((x) => ChatMessage.fromJson(x)))
+          ? List<ChatMessage>.from(
+              json['messages'].map((x) => ChatMessage.fromJson(x)),
+            )
           : null,
       status: json['status'],
       relatedProperties: json['relatedProperties'] != null
@@ -163,14 +161,14 @@ class ChatMessage {
       timestamp: json['timestamp'],
       properties: json['properties'] != null
           ? (json['properties'] as List).map((e) {
-        if (e is Map<String, dynamic>) {
-          // agar full object aaya to wahi forward kar do
-          return e;
-        } else {
-          // agar sirf ek string/id aayi to safe Map bana do
-          return {"_id": e.toString(), "title": e.toString()};
-        }
-      }).toList()
+              if (e is Map<String, dynamic>) {
+                // agar full object aaya to wahi forward kar do
+                return e;
+              } else {
+                // agar sirf ek string/id aayi to safe Map bana do
+                return {"_id": e.toString(), "title": e.toString()};
+              }
+            }).toList()
           : [],
       suggestions: json['suggestions'] != null
           ? List<String>.from(json['suggestions'])
@@ -178,8 +176,6 @@ class ChatMessage {
       id: json['_id'],
     );
   }
-
-
 
   Map<String, dynamic> toJson() {
     return {
@@ -205,7 +201,6 @@ extension MessagesMapper on ChatMessage {
     );
   }
 }
-
 
 class Context {
   final PropertySearch? propertySearch;
@@ -249,9 +244,7 @@ class PropertySearch {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'amenities': amenities,
-    };
+    return {'amenities': amenities};
   }
 }
 
@@ -288,6 +281,3 @@ class UserPreferences {
     };
   }
 }
-
-
-

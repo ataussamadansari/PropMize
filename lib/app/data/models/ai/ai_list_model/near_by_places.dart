@@ -1,10 +1,5 @@
-
 class NearbyPlaces {
-  NearbyPlaces({
-    this.schools,
-    this.hospitals,
-    this.malls,
-    this.transport,});
+  NearbyPlaces({this.schools, this.hospitals, this.malls, this.transport});
 
   NearbyPlaces.fromJson(dynamic json) {
     if (json['schools'] != null) {
@@ -53,16 +48,10 @@ class NearbyPlaces {
     }
     return map;
   }
-
 }
 
-
 class Transport {
-  Transport({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id,});
+  Transport({this.name, this.distance, this.unit, this.id});
 
   Transport.fromJson(dynamic json) {
     name = json['name'];
@@ -83,15 +72,10 @@ class Transport {
     map['_id'] = id;
     return map;
   }
-
 }
 
 class Malls {
-  Malls({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id,});
+  Malls({this.name, this.distance, this.unit, this.id});
 
   Malls.fromJson(dynamic json) {
     name = json['name'];
@@ -112,15 +96,10 @@ class Malls {
     map['_id'] = id;
     return map;
   }
-
 }
 
 class Hospitals {
-  Hospitals({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id,});
+  Hospitals({this.name, this.distance, this.unit, this.id});
 
   Hospitals.fromJson(dynamic json) {
     name = json['name'];
@@ -141,15 +120,10 @@ class Hospitals {
     map['_id'] = id;
     return map;
   }
-
 }
 
 class Schools {
-  Schools({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id,});
+  Schools({this.name, this.distance, this.unit, this.id});
 
   Schools.fromJson(dynamic json) {
     name = json['name'];
@@ -170,5 +144,4 @@ class Schools {
     map['_id'] = id;
     return map;
   }
-
 }

@@ -217,5 +217,4 @@ class Properties {
     // map['__v'] = v;
     return map;
   }
-
 }

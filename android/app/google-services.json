@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "639312196993",
+    "project_id": "analog-bay-474913-b5",
+    "storage_bucket": "analog-bay-474913-b5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:639312196993:android:8cc9b28d497d43a0036480",
+        "android_client_info": {
+          "package_name": "com.aradhyatech.propmize"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "639312196993-c4kc9aataiq1pnma67rdjmcvbo1bvu7e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCP83hOArUeAbVOfXqipONo6fVY8zwRRgY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "639312196993-c4kc9aataiq1pnma67rdjmcvbo1bvu7e.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

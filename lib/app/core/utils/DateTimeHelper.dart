@@ -27,7 +27,9 @@ class DateTimeHelper {
   // Format to 'dd MMM, yyyy hh:mm a'
   static String formatDateTime(String isoString) {
     final dateTime = parse(isoString);
-    return DateFormat('dd MMM, yyyy hh:mm a').format(dateTime); // 18 Sep, 2025 05:48 AM
+    return DateFormat(
+      'dd MMM, yyyy hh:mm a',
+    ).format(dateTime); // 18 Sep, 2025 05:48 AM
   }
 
   // Formate to 'MMMM yy'

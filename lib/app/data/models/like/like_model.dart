@@ -1,9 +1,5 @@
 class LikeModel {
-  LikeModel({
-      this.success, 
-      this.liked, 
-      this.message,
-  });
+  LikeModel({this.success, this.liked, this.message});
 
   LikeModel.fromJson(dynamic json) {
     success = json['success'];

@@ -30,9 +30,7 @@ class ContactBottomBar extends GetView<ProductDetailsController> {
               onPressed: () {
                 controller.contact(contact.phone);
               },
-              style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
               icon: const Icon(Icons.call),
               label: const Text("Call"),
             ),
@@ -41,11 +39,13 @@ class ContactBottomBar extends GetView<ProductDetailsController> {
           Expanded(
             child: ElevatedButton.icon(
               onPressed: () {
-                controller.whatsapp(contact.whatsapp!.isNotEmpty ? contact.whatsapp : contact.phone);
+                controller.whatsapp(
+                  contact.whatsapp!.isNotEmpty
+                      ? contact.whatsapp
+                      : contact.phone,
+                );
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               icon: const Icon(FontAwesomeIcons.whatsapp),
               label: const Text("WhatsApp"),
             ),

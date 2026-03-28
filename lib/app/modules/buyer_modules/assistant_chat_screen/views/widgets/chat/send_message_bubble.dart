@@ -4,19 +4,15 @@ import 'package:prop_mize/app/core/themes/app_colors.dart';
 import 'package:prop_mize/app/data/models/ai/ai_list_model/messages.dart';
 import 'package:prop_mize/app/modules/buyer_modules/assistant_chat_screen/controllers/assistant_chat_controller.dart';
 
-import '../../core/utils/DateTimeHelper.dart';
+import '../../../../../../core/utils/DateTimeHelper.dart';
 
 class SendMessageBubble extends GetView<AssistantChatController> {
   final Messages chatMessage;
 
-  const SendMessageBubble({
-    super.key,
-    required this.chatMessage,
-  });
+  const SendMessageBubble({super.key, required this.chatMessage});
 
   @override
   Widget build(BuildContext context) {
-
     final isLoggedIn = controller.currentUserId.value.isNotEmpty;
     final user = controller.authController.profile.value?.data;
     final avatarUrl = (isLoggedIn && (user?.avatar?.isNotEmpty ?? false))
@@ -53,7 +49,7 @@ class SendMessageBubble extends GetView<AssistantChatController> {
                     chatMessage.content ?? "...",
                     // style: const TextStyle(fontSize: 16, color: Colors.white),
                     style: context.textTheme.bodyMedium!.copyWith(
-                      color: Colors.white
+                      color: Colors.white,
                     ),
                   ),
 
@@ -68,12 +64,12 @@ class SendMessageBubble extends GetView<AssistantChatController> {
               ),
             ),
           ),
-          const SizedBox(width: 4),
-          CircleAvatar(
-            radius: 14,
-            backgroundColor: Colors.grey.withValues(alpha: 0.2),
-            backgroundImage: NetworkImage(avatarUrl),
-          ),
+          // const SizedBox(width: 4),
+          // CircleAvatar(
+          //   radius: 14,
+          //   backgroundColor: Colors.grey.withValues(alpha: 0.2),
+          //   backgroundImage: NetworkImage(avatarUrl),
+          // ),
         ],
       ),
     );

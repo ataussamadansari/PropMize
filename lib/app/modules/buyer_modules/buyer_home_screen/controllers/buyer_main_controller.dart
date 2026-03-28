@@ -1,5 +1,3 @@
-import 'dart:async';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:prop_mize/app/modules/buyer_modules/assistant_chat_screen/controllers/assistant_chat_controller.dart';
@@ -15,182 +13,174 @@ import '../../../common_modules/auth_screen/controllers/auth_controller.dart';
 import '../../../common_modules/auth_screen/views/auth_bottom_sheet.dart';
 
 class BuyerMainController extends GetxController {
+  // ===== Dependencies =====
+  final AuthController authController = Get.find<AuthController>();
+  final AssistantChatController assistantChatController =
+      Get.find<AssistantChatController>();
 
-    // ===== Dependencies =====
-    final AuthController authController = Get.find<AuthController>();
-    final AssistantChatController assistantChatController = Get.find<AssistantChatController>();
+  // ===== Keys =====
+  final GlobalKey<ScaffoldState> globalKey = GlobalKey<ScaffoldState>();
 
-    // ===== Keys =====
-    final GlobalKey<ScaffoldState> globalKey = GlobalKey<ScaffoldState>();
+  // ===== Variables =====
+  final isBottomNavVisible = true.obs;
+  final currentIndex = 2.obs;
 
-    // ===== Variables =====
-    final isBottomNavVisible = true.obs;
-    final currentIndex = 2.obs;
+  // Scroll handling
+  bool isScrollingDown = false;
+  double lastScrollOffset = 0.0;
+  final double _scrollThreshold = 10.0;
 
-    // Scroll handling
-    bool isScrollingDown = false;
-    double lastScrollOffset = 0.0;
-    final double _scrollThreshold = 10.0;
+  // ===== Computed Getters =====
+  RxString get currentUserId => StorageServices.to.userId;
 
-    // ===== Computed Getters =====
-    RxString get currentUserId => StorageServices.to.userId;
+  // Track if user has scrolled
+  bool _hasUserScrolled = false;
 
-    // Track if user has scrolled
-    bool _hasUserScrolled = false;
+  // Auto-hide timer (3 seconds) - only active after scrolling
+  // Timer? _autoHideTimer;
+  // final Duration _autoHideDuration = const Duration(seconds: 3);
 
-    // Auto-hide timer (3 seconds) - only active after scrolling
-    // Timer? _autoHideTimer;
-    // final Duration _autoHideDuration = const Duration(seconds: 3);
+  final List<Widget> pages = [
+    ContactedView(),
+    SavedPropertiesView(),
+    AssistantChatView(),
+    RecentViewedView(),
+    AllListingView(),
+  ];
 
-    final List<Widget> pages = [
-        ContactedView(),
-        SavedPropertiesView(),
-        AssistantChatView(),
-        RecentViewedView(),
-        AllListingView(),
-    ];
+  void onUserInteraction() {
+    _showBottomNav();
+    // _cancelAutoHideTimer();
 
-    void onUserInteraction() {
+    // only restart timer if user has scrolled before
+    if (_hasUserScrolled) {
+      // _startAutoHideTimer();
+    }
+  }
+
+  void handleScrollNotification(ScrollNotification scrollInfo) {
+    // If scrollable area smaller than viewport → no hiding logic
+    if (scrollInfo.metrics.maxScrollExtent <= 0) {
+      _showBottomNav();
+      // _cancelAutoHideTimer();
+      return;
+    }
+
+    if (scrollInfo is ScrollUpdateNotification) {
+      final currentScrollOffset = scrollInfo.metrics.pixels;
+      final delta = currentScrollOffset - lastScrollOffset;
+
+      _hasUserScrolled = true;
+
+      if (currentScrollOffset <= 0) {
+        // _cancelAutoHideTimer();
         _showBottomNav();
+        lastScrollOffset = currentScrollOffset;
+        return;
+      }
+
+      if (delta.abs() < _scrollThreshold) {
+        lastScrollOffset = currentScrollOffset;
+        return;
+      }
+
+      if (delta > 0 && !isScrollingDown) {
+        isScrollingDown = true;
         // _cancelAutoHideTimer();
-
-        // only restart timer if user has scrolled before
-        if (_hasUserScrolled) {
-            // _startAutoHideTimer();
-        }
-    }
-
-    void handleScrollNotification(ScrollNotification scrollInfo) {
-        // If scrollable area smaller than viewport → no hiding logic
-        if (scrollInfo.metrics.maxScrollExtent <= 0) {
-            _showBottomNav();
-            // _cancelAutoHideTimer();
-            return;
-        }
-
-        if (scrollInfo is ScrollUpdateNotification) {
-            final currentScrollOffset = scrollInfo.metrics.pixels;
-            final delta = currentScrollOffset - lastScrollOffset;
-
-            _hasUserScrolled = true;
-
-            if (currentScrollOffset <= 0) {
-                // _cancelAutoHideTimer();
-                _showBottomNav();
-                lastScrollOffset = currentScrollOffset;
-                return;
-            }
-
-            if (delta.abs() < _scrollThreshold) {
-                lastScrollOffset = currentScrollOffset;
-                return;
-            }
-
-            if (delta > 0 && !isScrollingDown) {
-                isScrollingDown = true;
-                // _cancelAutoHideTimer();
-                _hideBottomNav();
-            } else if (delta < 0 && isScrollingDown) {
-                isScrollingDown = false;
-                _showBottomNav();
-                if (_hasUserScrolled) {
-                    // _startAutoHideTimer();
-                }
-            }
-
-            lastScrollOffset = currentScrollOffset;
-        } else if (scrollInfo is ScrollEndNotification) {
-            if (!isScrollingDown && _hasUserScrolled) {
-                // _startAutoHideTimer();
-            }
-        }
-    }
-
-
-    // void _startAutoHideTimer() {
-    //     _cancelAutoHideTimer();
-    //     _autoHideTimer = Timer(_autoHideDuration, () {
-    //         // only hide if currently visible and user has scrolled before
-    //         if (isBottomNavVisible.value && _hasUserScrolled) {
-    //             _hideBottomNav();
-    //         }
-    //     });
-    // }
-
-    // void _cancelAutoHideTimer() {
-    //     _autoHideTimer?.cancel();
-    //     _autoHideTimer = null;
-    // }
-
-    void _hideBottomNav() {
-        if (isBottomNavVisible.value) {
-            isBottomNavVisible.value = false;
-        }
-    }
-
-    void _showBottomNav() {
-        if (!isBottomNavVisible.value) {
-            isBottomNavVisible.value = true;
-        }
-    }
-
-    void changePage(int index) {
-        currentIndex.value = index;
+        _hideBottomNav();
+      } else if (delta < 0 && isScrollingDown) {
+        isScrollingDown = false;
         _showBottomNav();
-        // _cancelAutoHideTimer();
-
-        // When changing pages, don't start auto-hide timer immediately
-        // Only start if user has scrolled before
         if (_hasUserScrolled) {
-            // _startAutoHideTimer();
+          // _startAutoHideTimer();
         }
+      }
+
+      lastScrollOffset = currentScrollOffset;
+    } else if (scrollInfo is ScrollEndNotification) {
+      if (!isScrollingDown && _hasUserScrolled) {
+        // _startAutoHideTimer();
+      }
     }
+  }
 
-    // Call this when user interacts with bottom nav directly
-    void onBottomNavInteracted() {
-        _showBottomNav();
-        // _cancelAutoHideTimer();
+  // void _startAutoHideTimer() {
+  //     _cancelAutoHideTimer();
+  //     _autoHideTimer = Timer(_autoHideDuration, () {
+  //         // only hide if currently visible and user has scrolled before
+  //         if (isBottomNavVisible.value && _hasUserScrolled) {
+  //             _hideBottomNav();
+  //         }
+  //     });
+  // }
 
-        // Only start auto-hide timer if user has scrolled before
-        if (_hasUserScrolled) {
-            // _startAutoHideTimer();
-        }
+  // void _cancelAutoHideTimer() {
+  //     _autoHideTimer?.cancel();
+  //     _autoHideTimer = null;
+  // }
+
+  void _hideBottomNav() {
+    if (isBottomNavVisible.value) {
+      isBottomNavVisible.value = false;
     }
+  }
 
-    // Reset scroll state when needed (optional)
-    void resetScrollState() {
-        _hasUserScrolled = false;
-        // _cancelAutoHideTimer();
+  void _showBottomNav() {
+    if (!isBottomNavVisible.value) {
+      isBottomNavVisible.value = true;
     }
+  }
 
-    void showAuthBottomSheet()
-    {
-        Get.bottomSheet(
-            AuthBottomSheet(),
-            isScrollControlled: true
-        );
+  void changePage(int index) {
+    currentIndex.value = index;
+    _showBottomNav();
+    // _cancelAutoHideTimer();
+
+    // When changing pages, don't start auto-hide timer immediately
+    // Only start if user has scrolled before
+    if (_hasUserScrolled) {
+      // _startAutoHideTimer();
     }
+  }
 
+  // Call this when user interacts with bottom nav directly
+  void onBottomNavInteracted() {
+    _showBottomNav();
+    // _cancelAutoHideTimer();
 
-    // ===== Navigation Methods =====
-
-    void gotoNotificationScreen() {
-        Get.toNamed(Routes.notification);
+    // Only start auto-hide timer if user has scrolled before
+    if (_hasUserScrolled) {
+      // _startAutoHideTimer();
     }
+  }
 
-    void goToProductDetails(String id) => Get.toNamed('/product/$id');
-    void goToAllListing() => Get.toNamed(Routes.allListing);
-    void goToSavedProperties() => Get.toNamed(Routes.saveProperties);
-    void goToContacted() => Get.toNamed(Routes.contacted);
-    void goToProfile() => Get.toNamed(Routes.profile);
-    void goToBuyerGuide() => Get.toNamed(Routes.buyerGuide);
-    void goToHelpSupport() => Get.toNamed(Routes.helpAndSupport);
+  // Reset scroll state when needed (optional)
+  void resetScrollState() {
+    _hasUserScrolled = false;
+    // _cancelAutoHideTimer();
+  }
 
-    @override
-    void onClose() {
-        // _cancelAutoHideTimer();
-        super.onClose();
-    }
+  void showAuthBottomSheet() {
+    Get.bottomSheet(AuthBottomSheet(), isScrollControlled: true);
+  }
+
+  // ===== Navigation Methods =====
+
+  void gotoNotificationScreen() {
+    Get.toNamed(Routes.notification);
+  }
+
+  void goToProductDetails(String id) => Get.toNamed('/product/$id');
+  void goToAllListing() => Get.toNamed(Routes.allListing);
+  void goToSavedProperties() => Get.toNamed(Routes.saveProperties);
+  void goToContacted() => Get.toNamed(Routes.contacted);
+  void goToProfile() => Get.toNamed(Routes.profile);
+  void goToBuyerGuide() => Get.toNamed(Routes.buyerGuide);
+  void goToHelpSupport() => Get.toNamed(Routes.helpAndSupport);
+
+  @override
+  void onClose() {
+    // _cancelAutoHideTimer();
+    super.onClose();
+  }
 }
-
-

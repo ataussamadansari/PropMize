@@ -30,5 +30,4 @@ class StorageServices extends GetxService {
   void write<T>(String key, T value) => _box.write(key, value);
   void remove<T>(String key) => _box.remove(key);
   void clear() => _box.erase();
-
 }

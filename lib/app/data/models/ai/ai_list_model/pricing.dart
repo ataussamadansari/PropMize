@@ -1,10 +1,10 @@
-
 class Pricing {
   Pricing({
     this.basePrice,
     this.maintenanceCharges,
     this.securityDeposit,
-    this.priceNegotiable,});
+    this.priceNegotiable,
+  });
 
   Pricing.fromJson(dynamic json) {
     basePrice = json['basePrice'];
@@ -25,5 +25,4 @@ class Pricing {
     map['priceNegotiable'] = priceNegotiable;
     return map;
   }
-
 }

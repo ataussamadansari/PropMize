@@ -1,9 +1,5 @@
-
 class LikedBy {
-  LikedBy({
-    this.user,
-    this.likedAt,
-    this.id,});
+  LikedBy({this.user, this.likedAt, this.id});
 
   LikedBy.fromJson(dynamic json) {
     user = json['user'];
@@ -21,5 +17,4 @@ class LikedBy {
     map['_id'] = id;
     return map;
   }
-
 }

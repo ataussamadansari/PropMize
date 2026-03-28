@@ -11,9 +11,12 @@ import 'storage/current_user_id_services.dart';
 
 class ContactSellerService extends GetxService {
   final PropertiesRepository _repo = PropertiesRepository();
-  final CurrentUserIdServices _userIdService = Get.find<CurrentUserIdServices>();
+  final CurrentUserIdServices _userIdService =
+      Get.find<CurrentUserIdServices>();
 
-  Future<ApiResponse<ContactedSellerModel>> contactedSeller(ContactedSellerRequest request) async {
+  Future<ApiResponse<ContactedSellerModel>> contactedSeller(
+    ContactedSellerRequest request,
+  ) async {
     // Check if user is logged in
     if (_userIdService.userId.value == null) {
       AppHelpers.showSnackBar(

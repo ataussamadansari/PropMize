@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../controllers/edit_sell_rent_property_controller.dart';
 
 class StepReviewSubmit extends GetView<EditSellRentPropertyController> {
@@ -19,9 +20,18 @@ class StepReviewSubmit extends GetView<EditSellRentPropertyController> {
               _buildReviewRow("Property Type:", controller.propertyType.value),
               _buildReviewRow("Listing Type:", controller.listingType.value),
               _buildReviewRow("Title:", controller.titleController.text),
-              _buildReviewRow("Description:", controller.descriptionController.text),
-              _buildReviewRow("Area:", "${controller.areaController.text} sq. ft."),
-              _buildReviewRow("Property Age:", "${controller.propertyAgeController.text} years"),
+              _buildReviewRow(
+                "Description:",
+                controller.descriptionController.text,
+              ),
+              _buildReviewRow(
+                "Area:",
+                "${controller.areaController.text} sq. ft.",
+              ),
+              _buildReviewRow(
+                "Property Age:",
+                "${controller.propertyAgeController.text} years",
+              ),
               _buildReviewRow("Furnishing:", controller.furnishingStatus.value),
             ],
           ),
@@ -31,7 +41,10 @@ class StepReviewSubmit extends GetView<EditSellRentPropertyController> {
             title: "Location Details",
             icon: Icons.location_on,
             children: [
-              _buildReviewRow("Address:", "${controller.streetController.text}, ${controller.areaNameController.text}"),
+              _buildReviewRow(
+                "Address:",
+                "${controller.streetController.text}, ${controller.areaNameController.text}",
+              ),
               _buildReviewRow("City:", controller.cityController.text),
               _buildReviewRow("State:", controller.stateController.text),
               _buildReviewRow("Zip Code:", controller.zipCodeController.text),
@@ -44,12 +57,34 @@ class StepReviewSubmit extends GetView<EditSellRentPropertyController> {
             title: "Pricing & Contact",
             icon: Icons.price_change,
             children: [
-              if(controller.monthlyRentController.text.isEmpty) _buildReviewRow("Sale Price:", "₹${controller.priceController.text}"),
-              if(controller.monthlyRentController.text.isNotEmpty) _buildReviewRow("Month Rent Price:", "₹${controller.monthlyRentController.text}/Month"),
-              if(controller.maintenanceChargesController.text.isNotEmpty) _buildReviewRow("Maintenance Charge:", "₹${controller.maintenanceChargesController.text}/Month"),
-              if(controller.securityDepositController.text.isNotEmpty) _buildReviewRow("Security Deposit:", "₹${controller.securityDepositController.text}"),
-              _buildReviewRow("Contact Name:", controller.contactNameController.text),
-              _buildReviewRow("Contact Phone:", controller.contactPhoneController.text),
+              if (controller.monthlyRentController.text.isEmpty)
+                _buildReviewRow(
+                  "Sale Price:",
+                  "₹${controller.priceController.text}",
+                ),
+              if (controller.monthlyRentController.text.isNotEmpty)
+                _buildReviewRow(
+                  "Month Rent Price:",
+                  "₹${controller.monthlyRentController.text}/Month",
+                ),
+              if (controller.maintenanceChargesController.text.isNotEmpty)
+                _buildReviewRow(
+                  "Maintenance Charge:",
+                  "₹${controller.maintenanceChargesController.text}/Month",
+                ),
+              if (controller.securityDepositController.text.isNotEmpty)
+                _buildReviewRow(
+                  "Security Deposit:",
+                  "₹${controller.securityDepositController.text}",
+                ),
+              _buildReviewRow(
+                "Contact Name:",
+                controller.contactNameController.text,
+              ),
+              _buildReviewRow(
+                "Contact Phone:",
+                controller.contactPhoneController.text,
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -58,13 +93,18 @@ class StepReviewSubmit extends GetView<EditSellRentPropertyController> {
               "Please review all details carefully before submitting.",
               style: TextStyle(color: Colors.grey, fontStyle: FontStyle.italic),
             ),
-          )
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildReviewSection(BuildContext context, {required String title, required IconData icon, required List<Widget> children}) {
+  Widget _buildReviewSection(
+    BuildContext context, {
+    required String title,
+    required IconData icon,
+    required List<Widget> children,
+  }) {
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -77,7 +117,12 @@ class StepReviewSubmit extends GetView<EditSellRentPropertyController> {
               children: [
                 Icon(icon, color: Theme.of(context).primaryColor),
                 const SizedBox(width: 8),
-                Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  title,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                ),
               ],
             ),
             const Divider(height: 20),

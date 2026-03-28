@@ -1,14 +1,12 @@
 class MyInquiriesV0 {
-  MyInquiriesV0({
-      this.success, 
-      this.count, 
-      this.pagination, 
-      this.data,});
+  MyInquiriesV0({this.success, this.count, this.pagination, this.data});
 
   MyInquiriesV0.fromJson(dynamic json) {
     success = json['success'];
     count = json['count'];
-    pagination = json['pagination'] != null ? Pagination.fromJson(json['pagination']) : null;
+    pagination = json['pagination'] != null
+        ? Pagination.fromJson(json['pagination'])
+        : null;
     if (json['data'] != null) {
       data = [];
       json['data'].forEach((v) {
@@ -33,34 +31,40 @@ class MyInquiriesV0 {
     }
     return map;
   }
-
 }
 
 class Data {
   Data({
-      this.buyerContact, 
-      this.conversion, 
-      this.id, 
-      this.property, 
-      this.buyer, 
-      this.seller, 
-      this.status, 
-      this.source, 
-      this.message, 
-      this.leadScore, 
-      this.tags, 
-      this.notes, 
-      this.priority, 
-      this.followUps, 
-      this.createdAt, 
-      this.updatedAt, 
-      this.v,});
+    this.buyerContact,
+    this.conversion,
+    this.id,
+    this.property,
+    this.buyer,
+    this.seller,
+    this.status,
+    this.source,
+    this.message,
+    this.leadScore,
+    this.tags,
+    this.notes,
+    this.priority,
+    this.followUps,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
 
   Data.fromJson(dynamic json) {
-    buyerContact = json['buyerContact'] != null ? BuyerContact.fromJson(json['buyerContact']) : null;
-    conversion = json['conversion'] != null ? Conversion.fromJson(json['conversion']) : null;
+    buyerContact = json['buyerContact'] != null
+        ? BuyerContact.fromJson(json['buyerContact'])
+        : null;
+    conversion = json['conversion'] != null
+        ? Conversion.fromJson(json['conversion'])
+        : null;
     id = json['_id'];
-    property = json['property'] != null ? Property.fromJson(json['property']) : null;
+    property = json['property'] != null
+        ? Property.fromJson(json['property'])
+        : null;
     buyer = json['buyer'];
     seller = json['seller'] != null ? Seller.fromJson(json['seller']) : null;
     status = json['status'];
@@ -143,16 +147,10 @@ class Data {
     map['__v'] = v;
     return map;
   }
-
 }
 
 class Seller {
-  Seller({
-      this.id, 
-      this.phone, 
-      this.avatar, 
-      this.email, 
-      this.name,});
+  Seller({this.id, this.phone, this.avatar, this.email, this.name});
 
   Seller.fromJson(dynamic json) {
     id = json['_id'];
@@ -176,20 +174,22 @@ class Seller {
     map['name'] = name;
     return map;
   }
-
 }
 
 class Property {
   Property({
-      this.address, 
-      this.id, 
-      this.title, 
-      this.price, 
-      this.images, 
-      this.status,});
+    this.address,
+    this.id,
+    this.title,
+    this.price,
+    this.images,
+    this.status,
+  });
 
   Property.fromJson(dynamic json) {
-    address = json['address'] != null ? Address.fromJson(json['address']) : null;
+    address = json['address'] != null
+        ? Address.fromJson(json['address'])
+        : null;
     id = json['_id'];
     title = json['title'];
     price = json['price'];
@@ -215,18 +215,18 @@ class Property {
     map['status'] = status;
     return map;
   }
-
 }
 
 class Address {
   Address({
-      this.street, 
-      this.area, 
-      this.city, 
-      this.state, 
-      this.zipCode, 
-      this.country, 
-      this.landmark,});
+    this.street,
+    this.area,
+    this.city,
+    this.state,
+    this.zipCode,
+    this.country,
+    this.landmark,
+  });
 
   Address.fromJson(dynamic json) {
     street = json['street'];
@@ -256,12 +256,10 @@ class Address {
     map['landmark'] = landmark;
     return map;
   }
-
 }
 
 class Conversion {
-  Conversion({
-      this.isConverted,});
+  Conversion({this.isConverted});
 
   Conversion.fromJson(dynamic json) {
     isConverted = json['isConverted'];
@@ -273,13 +271,10 @@ class Conversion {
     map['isConverted'] = isConverted;
     return map;
   }
-
 }
 
 class BuyerContact {
-  BuyerContact({
-      this.phone, 
-      this.contactMethod,});
+  BuyerContact({this.phone, this.contactMethod});
 
   BuyerContact.fromJson(dynamic json) {
     phone = json['phone'];
@@ -294,15 +289,10 @@ class BuyerContact {
     map['contactMethod'] = contactMethod;
     return map;
   }
-
 }
 
 class Pagination {
-  Pagination({
-      this.page, 
-      this.limit, 
-      this.total, 
-      this.pages,});
+  Pagination({this.page, this.limit, this.total, this.pages});
 
   Pagination.fromJson(dynamic json) {
     page = json['page'];
@@ -323,5 +313,4 @@ class Pagination {
     map['pages'] = pages;
     return map;
   }
-
 }

@@ -6,7 +6,6 @@ import '../../models/api_response_model.dart';
 import '../../services/api/api_services.dart';
 
 class DashboardRepository {
-
   final ApiServices _apiServices = ApiServices();
   CancelToken? _cancelToken;
 
@@ -23,7 +22,7 @@ class DashboardRepository {
         cancelToken: _cancelToken,
       );
 
-      if(response.success && response.data != null) {
+      if (response.success && response.data != null) {
         return _handleApiResponse(response);
       } else {
         return ApiResponse.error(
@@ -31,9 +30,7 @@ class DashboardRepository {
           statusCode: response.statusCode,
         );
       }
-    }
-    on DioException catch (e)
-    {
+    } on DioException catch (e) {
       return _handleDioError<SellerDashboardModel>(e);
     }
   }
@@ -41,37 +38,31 @@ class DashboardRepository {
   // ---------------------------------------------------------------------------
   // ❌ Cancel Ongoing Requests
   // ---------------------------------------------------------------------------
-  void cancelRequests()
-  {
-    if (_cancelToken != null && !_cancelToken!.isCancelled)
-    {
+  void cancelRequests() {
+    if (_cancelToken != null && !_cancelToken!.isCancelled) {
       _cancelToken?.cancel('🔴 Request manually cancelled');
     }
   }
 
-
   // ---------------------------------------------------------------------------
   // 🧩 Helper Functions
   // ---------------------------------------------------------------------------
-  ApiResponse<T> _handleApiResponse<T>(ApiResponse<T> response)
-  {
-    if (response.statusCode == 200 && response.data != null)
-    {
+  ApiResponse<T> _handleApiResponse<T>(ApiResponse<T> response) {
+    if (response.statusCode == 200 && response.data != null) {
       return ApiResponse.success(response.data as T, message: response.message);
-    }
-    else
-    {
-      return ApiResponse.error(response.message, statusCode: response.statusCode);
+    } else {
+      return ApiResponse.error(
+        response.message,
+        statusCode: response.statusCode,
+      );
     }
   }
 
-  ApiResponse<T> _handleDioError<T>(DioException e)
-  {
+  ApiResponse<T> _handleDioError<T>(DioException e) {
     return ApiResponse.error(
-        e.message ?? "Something went wrong",
-        statusCode: e.response?.statusCode,
-        errors: e.response?.data
+      e.message ?? "Something went wrong",
+      statusCode: e.response?.statusCode,
+      errors: e.response?.data,
     );
   }
-
 }

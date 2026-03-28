@@ -1,9 +1,7 @@
 import 'user_model.dart';
 
 class UserMe {
-  UserMe({
-      this.success, 
-      this.data,});
+  UserMe({this.success, this.data});
 
   UserMe.fromJson(dynamic json) {
     success = json['success'];
@@ -20,37 +18,41 @@ class UserMe {
     }
     return map;
   }
-
 }
 
 class Data {
   Data({
-      this.address, 
-      this.preferences, 
-      this.id, 
-      this.name, 
-      this.email, 
-      this.phone, 
-      this.role, 
-      this.avatar, 
-      this.isEmailVerified, 
-      this.isPhoneVerified, 
-      this.isActive, 
-      this.isPremium, 
-      this.premiumExpiresAt, 
-      this.bio, 
-      this.createdAt, 
-      this.updatedAt, 
-      this.v, 
-      this.emailVerificationExpire, 
-      this.emailVerificationToken, 
-      this.lastLogin, 
-      this.phoneVerificationExpire, 
-      this.phoneVerificationToken,});
+    this.address,
+    this.preferences,
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+    this.role,
+    this.avatar,
+    this.isEmailVerified,
+    this.isPhoneVerified,
+    this.isActive,
+    this.isPremium,
+    this.premiumExpiresAt,
+    this.bio,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+    this.emailVerificationExpire,
+    this.emailVerificationToken,
+    this.lastLogin,
+    this.phoneVerificationExpire,
+    this.phoneVerificationToken,
+  });
 
   Data.fromJson(dynamic json) {
-    address = json['address'] != null ? Address.fromJson(json['address']) : null;
-    preferences = json['preferences'] != null ? Preferences.fromJson(json['preferences']) : null;
+    address = json['address'] != null
+        ? Address.fromJson(json['address'])
+        : null;
+    preferences = json['preferences'] != null
+        ? Preferences.fromJson(json['preferences'])
+        : null;
     id = json['_id'];
     name = json['name'];
     email = json['email'];
@@ -125,5 +127,4 @@ class Data {
     map['phoneVerificationToken'] = phoneVerificationToken;
     return map;
   }
-
 }

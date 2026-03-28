@@ -1,4 +1,3 @@
-
 class Features {
   Features({
     this.facing,
@@ -13,7 +12,8 @@ class Features {
     this.swimmingPool,
     this.gym,
     this.lift,
-    this.security,});
+    this.security,
+  });
 
   Features.fromJson(dynamic json) {
     facing = json['facing'];
@@ -61,5 +61,4 @@ class Features {
     map['security'] = security;
     return map;
   }
-
 }

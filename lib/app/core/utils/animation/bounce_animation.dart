@@ -30,21 +30,22 @@ class _BounceAnimationState extends State<BounceAnimation>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      duration: widget.duration,
-      vsync: this,
-    );
+    _controller = AnimationController(duration: widget.duration, vsync: this);
 
     // Create a more natural bounce curve
     _animation = TweenSequence<double>([
       TweenSequenceItem(
-        tween: Tween(begin: 1.0, end: widget.scale)
-            .chain(CurveTween(curve: Curves.easeOut)),
+        tween: Tween(
+          begin: 1.0,
+          end: widget.scale,
+        ).chain(CurveTween(curve: Curves.easeOut)),
         weight: 40, // 40% of time for scaling up
       ),
       TweenSequenceItem(
-        tween: Tween(begin: widget.scale, end: 1.0)
-            .chain(CurveTween(curve: Curves.bounceOut)),
+        tween: Tween(
+          begin: widget.scale,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.bounceOut)),
         weight: 60, // 60% of time for bouncing back
       ),
     ]).animate(_controller);
@@ -70,10 +71,7 @@ class _BounceAnimationState extends State<BounceAnimation>
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
-        return Transform.scale(
-          scale: _animation.value,
-          child: widget.child,
-        );
+        return Transform.scale(scale: _animation.value, child: widget.child);
       },
     );
   }

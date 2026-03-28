@@ -29,11 +29,7 @@ class ShimmerMyPropertyView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Image Placeholder
-          Container(
-            height: 180,
-            width: double.infinity,
-            color: Colors.white,
-          ),
+          Container(height: 180, width: double.infinity, color: Colors.white),
           // Details Placeholder
           Padding(
             padding: const EdgeInsets.all(12.0),
@@ -45,8 +41,9 @@ class ShimmerMyPropertyView extends StatelessWidget {
                   height: 18.0,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(4)),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
                 const SizedBox(height: 8),
                 // Description Placeholder
@@ -54,8 +51,9 @@ class ShimmerMyPropertyView extends StatelessWidget {
                   height: 14.0,
                   width: MediaQuery.of(context).size.width * 0.6,
                   decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(4)),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 // Info Icons Placeholder
@@ -83,15 +81,17 @@ class ShimmerMyPropertyView extends StatelessWidget {
                       height: 18.0,
                       width: 100,
                       decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(4)),
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
                     Container(
                       height: 12.0,
                       width: 80,
                       decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(4)),
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
                   ],
                 ),
@@ -100,7 +100,10 @@ class ShimmerMyPropertyView extends StatelessWidget {
           ),
           // Action Buttons Placeholder
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12.0,
+              vertical: 8.0,
+            ),
             color: Colors.white,
             child: Row(
               children: [
@@ -108,8 +111,9 @@ class ShimmerMyPropertyView extends StatelessWidget {
                   child: Container(
                     height: 40,
                     decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(8)),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -117,12 +121,13 @@ class ShimmerMyPropertyView extends StatelessWidget {
                   height: 40,
                   width: 40,
                   decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8)),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -133,7 +138,9 @@ class ShimmerMyPropertyView extends StatelessWidget {
       height: 16,
       width: width,
       decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(4)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(4),
+      ),
     );
   }
 }

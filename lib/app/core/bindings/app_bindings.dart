@@ -12,7 +12,6 @@ import '../../data/services/storage/storage_services.dart';
 import '../../modules/common_modules/auth_screen/controllers/auth_controller.dart';
 import '../../modules/common_modules/notification_screen/controllers/v1/notification_controller.dart';
 
-
 class AppBindings extends Bindings {
   @override
   void dependencies() {
@@ -20,14 +19,23 @@ class AppBindings extends Bindings {
     Get.lazyPut<StorageServices>(() => StorageServices(), fenix: true);
 
     // ✅ CurrentUserIdServices - StorageServices ke baad
-    Get.lazyPut<CurrentUserIdServices>(() => CurrentUserIdServices(), fenix: true);
+    Get.lazyPut<CurrentUserIdServices>(
+      () => CurrentUserIdServices(),
+      fenix: true,
+    );
 
     // ✅ LikeService
     Get.lazyPut<LikeService>(() => LikeService(), fenix: true);
-    Get.lazyPut<LikedPropertiesService>(() => LikedPropertiesService(), fenix: true);
+    Get.lazyPut<LikedPropertiesService>(
+      () => LikedPropertiesService(),
+      fenix: true,
+    );
 
     // ✅ ContactSellerService
-    Get.lazyPut<ContactSellerService>(() => ContactSellerService(), fenix: true);
+    Get.lazyPut<ContactSellerService>(
+      () => ContactSellerService(),
+      fenix: true,
+    );
 
     // ✅ AuthController - Add this line
     Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
@@ -38,13 +46,18 @@ class AppBindings extends Bindings {
     Get.lazyPut<SocketService>(() => SocketService(), fenix: true);
 
     // ✅ Socket Notification Service
-    Get.lazyPut<SocketNotificationService>(() => SocketNotificationService(), fenix: true);
+    Get.lazyPut<SocketNotificationService>(
+      () => SocketNotificationService(),
+      fenix: true,
+    );
 
     // ✅ Notification Controller (SocketNotificationService ke baad)
-    Get.lazyPut<NotificationController>(() => NotificationController(), fenix: true);
+    Get.lazyPut<NotificationController>(
+      () => NotificationController(),
+      fenix: true,
+    );
 
     // ✅ LeadsService (GetxService) add karo
     Get.lazyPut(() => LeadsService(), fenix: true);
-
   }
 }

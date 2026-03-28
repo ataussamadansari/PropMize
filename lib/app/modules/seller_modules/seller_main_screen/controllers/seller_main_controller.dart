@@ -13,9 +13,7 @@ import '../../../../core/utils/helpers.dart';
 import '../../../../data/services/storage/storage_services.dart';
 import '../../../common_modules/auth_screen/controllers/auth_controller.dart';
 
-
 class SellerMainController extends GetxController {
-
   // ===== Dependencies =====
   final AuthController authController = Get.find<AuthController>();
 
@@ -49,44 +47,40 @@ class SellerMainController extends GetxController {
     _initializeAfterBuild();
   }
 
-  void _initializeAfterBuild()
-  {
-    Future.delayed(Duration.zero, () async
-    {
+  void _initializeAfterBuild() {
+    Future.delayed(Duration.zero, () async {
       await _loadUserProfile();
     });
   }
+
   /// Load user profile (if token available) and then load chat history.
-  Future<void> _loadUserProfile() async
-  {
-    try
-    {
+  Future<void> _loadUserProfile() async {
+    try {
       isLoading.value = true;
 
       final token = StorageServices.to.getToken();
-      if (token != null && token.isNotEmpty)
-      {
+      if (token != null && token.isNotEmpty) {
         // call your auth controller to fetch profile (await optional)
         await authController.me();
       }
-    }
-    catch (e)
-    {
+    } catch (e) {
       // show a friendly error and keep the controller stable
-      AppHelpers.showSnackBar(title: "Error", message: e.toString(), isError: true);
-    }
-    finally {
+      AppHelpers.showSnackBar(
+        title: "Error",
+        message: e.toString(),
+        isError: true,
+      );
+    } finally {
       isLoading.value = false;
     }
   }
-
 
   final List<Widget> pages = [
     DashboardView(),
     LeadsView(),
     SellRentPropertyView(),
     MyPropertyView(),
-    AnalyticsView()
+    AnalyticsView(),
   ];
 
   void onUserInteraction() {
@@ -98,6 +92,7 @@ class SellerMainController extends GetxController {
       // _startAutoHideTimer();
     }
   }
+
   void handleScrollNotification(ScrollNotification scrollInfo) {
     // If scrollable area smaller than viewport → no hiding logic
     if (scrollInfo.metrics.maxScrollExtent <= 0) {
@@ -143,7 +138,6 @@ class SellerMainController extends GetxController {
       }
     }
   }
-
 
   // void _startAutoHideTimer() {
   //   _cancelAutoHideTimer();
@@ -203,11 +197,10 @@ class SellerMainController extends GetxController {
 
   void logout() {
     bool res = authController.logout();
-    if(res) {
+    if (res) {
       gotoHome();
     }
   }
-
 
   // ===== Navigation Methods =====
   void gotoHome() => Get.offAllNamed(Routes.home);

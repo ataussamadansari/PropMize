@@ -11,7 +11,8 @@ class SearchFilterWidget extends GetView<AllListingController> {
     return Row(
       children: [
         Expanded(
-          child: Obx(() => TextField(
+          child: Obx(
+            () => TextField(
               controller: controller.searchController,
               decoration: InputDecoration(
                 hintText: 'Search properties...',
@@ -19,11 +20,11 @@ class SearchFilterWidget extends GetView<AllListingController> {
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                 suffixIcon: controller.searchText.value.isNotEmpty
                     ? IconButton(
-                  icon: const Icon(Icons.clear, size: 20),
-                  onPressed: () {
-                    controller.clearSearch();
-                  },
-                )
+                        icon: const Icon(Icons.clear, size: 20),
+                        onPressed: () {
+                          controller.clearSearch();
+                        },
+                      )
                     : null,
               ),
               onChanged: (value) {
@@ -58,7 +59,7 @@ class SearchFilterWidget extends GetView<AllListingController> {
             controller.showFilterBottomSheet();
           },
           style: IconButton.styleFrom(
-            backgroundColor: AppColors.primary.withValues(alpha:0.2)
+            backgroundColor: AppColors.primary.withValues(alpha: 0.2),
           ),
           icon: Icon(
             Icons.filter_list,

@@ -67,7 +67,6 @@ class _FilterChipsShimmer extends StatelessWidget {
   }
 }
 
-
 // Shimmer widget for the top stats grid
 class _OverallStatsShimmer extends StatelessWidget {
   const _OverallStatsShimmer();
@@ -162,7 +161,6 @@ class _InsightsShimmer extends StatelessWidget {
     );
   }
 }
-
 
 /*
 import 'package:flutter/material.dart';

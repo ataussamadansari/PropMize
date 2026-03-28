@@ -125,11 +125,7 @@ class HelpAndSupportView extends GetView<HelpAndSupportController> {
       ),
       child: Column(
         children: [
-          Icon(
-            Icons.help_outline_rounded,
-            size: 48,
-            color: AppColors.primary,
-          ),
+          Icon(Icons.help_outline_rounded, size: 48, color: AppColors.primary),
           const SizedBox(height: 12),
           Text(
             'Need More Help?',

@@ -5,10 +5,6 @@ class WideLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text('Wide Layout')
-      ],
-    );
+    return Column(children: [Text('Wide Layout')]);
   }
 }

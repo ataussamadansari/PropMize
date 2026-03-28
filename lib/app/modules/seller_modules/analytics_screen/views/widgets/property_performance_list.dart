@@ -16,7 +16,10 @@ class PropertyPerformanceList extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Property Performance", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            const Text(
+              "Property Performance",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
             const SizedBox(height: 8),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -49,8 +52,13 @@ class PropertyPerformanceList extends StatelessWidget {
         DataCell(Text('${prop.conversionRate?.toStringAsFixed(1) ?? '0.0'}%')),
         DataCell(
           Chip(
-            label: Text(prop.status?.capitalizeFirst ?? 'N/A', style: const TextStyle(color: Colors.white, fontSize: 10)),
-            backgroundColor: prop.status == 'active' ? Colors.green : Colors.grey,
+            label: Text(
+              prop.status?.capitalizeFirst ?? 'N/A',
+              style: const TextStyle(color: Colors.white, fontSize: 10),
+            ),
+            backgroundColor: prop.status == 'active'
+                ? Colors.green
+                : Colors.grey,
             padding: EdgeInsets.zero,
             visualDensity: VisualDensity.compact,
           ),

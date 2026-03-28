@@ -36,10 +36,7 @@ class _FAQItemState extends State<FAQItem> {
             _isExpanded = expanded;
           });
         },
-        leading: Icon(
-          Icons.help_outline_rounded,
-          color: AppColors.primary,
-        ),
+        leading: Icon(Icons.help_outline_rounded, color: AppColors.primary),
         title: Text(
           widget.faq['question'],
           style: Get.textTheme.titleMedium?.copyWith(

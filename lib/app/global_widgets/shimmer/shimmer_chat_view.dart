@@ -18,34 +18,42 @@ class ShimmerChatView extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(
-              mainAxisAlignment: isAssistant ? MainAxisAlignment.start : MainAxisAlignment.end,
+              mainAxisAlignment: isAssistant
+                  ? MainAxisAlignment.start
+                  : MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (isAssistant) ...[
-                  // Assistant avatar shimmer
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ],
+                // if (isAssistant) ...[
+                //   // Assistant avatar shimmer
+                //   Container(
+                //     width: 32,
+                //     height: 32,
+                //     decoration: BoxDecoration(
+                //       color: Colors.white,
+                //       borderRadius: BorderRadius.circular(16),
+                //     ),
+                //   ),
+                //   const SizedBox(width: 8),
+                // ],
 
                 // ✅ FIX: ConstrainedBox use karo width limit ke liye
                 ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: MediaQuery.of(context).size.width * 0.75, // ✅ Max width 75%
+                    maxWidth:
+                        MediaQuery.of(context).size.width *
+                        0.75, // ✅ Max width 75%
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.only(
-                        topLeft: isAssistant ? Radius.zero : const Radius.circular(12),
-                        topRight: isAssistant ? const Radius.circular(12) : Radius.zero,
+                        topLeft: isAssistant
+                            ? Radius.zero
+                            : const Radius.circular(12),
+                        topRight: isAssistant
+                            ? const Radius.circular(12)
+                            : Radius.zero,
                         bottomLeft: const Radius.circular(12),
                         bottomRight: const Radius.circular(12),
                       ),
@@ -77,18 +85,18 @@ class ShimmerChatView extends StatelessWidget {
                   ),
                 ),
 
-                if (!isAssistant) ...[
-                  const SizedBox(width: 8),
-                  // User avatar shimmer
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                ],
+                // if (!isAssistant) ...[
+                //   const SizedBox(width: 8),
+                //   // User avatar shimmer
+                //   Container(
+                //     width: 32,
+                //     height: 32,
+                //     decoration: BoxDecoration(
+                //       color: Colors.white,
+                //       borderRadius: BorderRadius.circular(16),
+                //     ),
+                //   ),
+                // ],
               ],
             ),
           );
@@ -121,27 +129,15 @@ class ShimmerChatView extends StatelessWidget {
           const SizedBox(height: 8),
 
           // Title
-          Container(
-            width: double.infinity,
-            height: 16,
-            color: Colors.white,
-          ),
+          Container(width: double.infinity, height: 16, color: Colors.white),
           const SizedBox(height: 6),
 
           // Address
-          Container(
-            width: 150,
-            height: 12,
-            color: Colors.white,
-          ),
+          Container(width: 150, height: 12, color: Colors.white),
           const SizedBox(height: 6),
 
           // Price
-          Container(
-            width: 100,
-            height: 14,
-            color: Colors.white,
-          ),
+          Container(width: 100, height: 14, color: Colors.white),
           const SizedBox(height: 8),
 
           // ✅ FIX: Wrap use karo features row ke liye
@@ -149,21 +145,9 @@ class ShimmerChatView extends StatelessWidget {
             spacing: 12,
             runSpacing: 6,
             children: [
-              Container(
-                width: 60,
-                height: 12,
-                color: Colors.white,
-              ),
-              Container(
-                width: 60,
-                height: 12,
-                color: Colors.white,
-              ),
-              Container(
-                width: 80,
-                height: 12,
-                color: Colors.white,
-              ),
+              Container(width: 60, height: 12, color: Colors.white),
+              Container(width: 60, height: 12, color: Colors.white),
+              Container(width: 80, height: 12, color: Colors.white),
             ],
           ),
         ],

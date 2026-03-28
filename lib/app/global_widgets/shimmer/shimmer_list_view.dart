@@ -89,7 +89,7 @@ class ShimmerListView extends StatelessWidget {
                         ),
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),

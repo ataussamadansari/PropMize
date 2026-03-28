@@ -37,13 +37,16 @@ class ContactDetails extends GetView<ProductDetailsController> {
                 children: [
                   Text(
                     contact.name ?? "-",
-                    style: context.textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                    style: context.textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   Text(
                     contact.type?.capitalize ?? "",
-                    style: context.textTheme.bodySmall
-                        ?.copyWith(color: Colors.blue, fontWeight: FontWeight.bold),
+                    style: context.textTheme.bodySmall?.copyWith(
+                      color: Colors.blue,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
@@ -61,9 +64,12 @@ class ContactDetails extends GetView<ProductDetailsController> {
                 const SizedBox(width: 8),
                 Text(
                   // controller.userId() ? contact.phone ?? "-" : "Login to view",
-                  userIdService.userId.value != null ? contact.phone ?? "-" : "Login to view",
-                  style: context.textTheme.bodyLarge
-                      ?.copyWith(color: Colors.green[800]),
+                  userIdService.userId.value != null
+                      ? contact.phone ?? "-"
+                      : "Login to view",
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    color: Colors.green[800],
+                  ),
                 ),
               ],
             ),
@@ -71,22 +77,29 @@ class ContactDetails extends GetView<ProductDetailsController> {
           const SizedBox(height: 8),
 
           // WhatsApp
-          contact.whatsapp!.isNotEmpty ?
-          _InfoBox(
-            title: "WhatsApp",
-            background: Colors.greenAccent,
-            child: Row(
-              children: [
-                const Icon(FontAwesomeIcons.whatsapp, color: Colors.green),
-                const SizedBox(width: 8),
-                Text(
-                  userIdService.userId.value != null ? contact.whatsapp ?? "-" : "Login to view",
-                  style: context.textTheme.bodyLarge
-                      ?.copyWith(color: Colors.green[800]),
-                ),
-              ],
-            ),
-          ) : SizedBox.shrink(),
+          contact.whatsapp!.isNotEmpty
+              ? _InfoBox(
+                  title: "WhatsApp",
+                  background: Colors.greenAccent,
+                  child: Row(
+                    children: [
+                      const Icon(
+                        FontAwesomeIcons.whatsapp,
+                        color: Colors.green,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        userIdService.userId.value != null
+                            ? contact.whatsapp ?? "-"
+                            : "Login to view",
+                        style: context.textTheme.bodyLarge?.copyWith(
+                          color: Colors.green[800],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : SizedBox.shrink(),
           const SizedBox(height: 16),
 
           // Buttons
@@ -112,7 +125,11 @@ class ContactDetails extends GetView<ProductDetailsController> {
               Expanded(
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    controller.whatsapp(contact.whatsapp!.isEmpty ? contact.phone : contact.whatsapp);
+                    controller.whatsapp(
+                      contact.whatsapp!.isEmpty
+                          ? contact.phone
+                          : contact.whatsapp,
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green,
@@ -126,7 +143,7 @@ class ContactDetails extends GetView<ProductDetailsController> {
                 ),
               ),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -137,27 +154,33 @@ class _InfoBox extends StatelessWidget {
   final String title;
   final Widget child;
   final Color? background;
-  const _InfoBox({
-    required this.title,
-    required this.child,
-    this.background,
-  });
+  const _InfoBox({required this.title, required this.child, this.background});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: background?.withValues(alpha:0.2) ?? Colors.blue.withValues(alpha:0.2),
+        color:
+            background?.withValues(alpha: 0.2) ??
+            Colors.blue.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(8),
-        border: BoxBorder.all(color: background?.withValues(alpha:0.3) ?? Colors.blue.withValues(alpha:0.3), width: 1)
+        border: BoxBorder.all(
+          color:
+              background?.withValues(alpha: 0.3) ??
+              Colors.blue.withValues(alpha: 0.3),
+          width: 1,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style: context.textTheme.bodySmall
-                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            title,
+            style: context.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 4),
           child,
         ],

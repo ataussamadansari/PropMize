@@ -21,7 +21,8 @@ class LegalVerification extends StatelessWidget {
           ),
           _BuildLegalPoint(
             point: 'Encumbrance Free',
-            description: 'Last 30 years ka encumbrance certificate check karein',
+            description:
+                'Last 30 years ka encumbrance certificate check karein',
           ),
           _BuildLegalPoint(
             point: 'Approved Plans',
@@ -45,10 +46,7 @@ class _BuildLegalPoint extends StatelessWidget {
   final String point;
   final String description;
 
-  const _BuildLegalPoint({
-    required this.point,
-    required this.description,
-  });
+  const _BuildLegalPoint({required this.point, required this.description});
 
   @override
   Widget build(BuildContext context) {
@@ -73,10 +71,7 @@ class _BuildLegalPoint extends StatelessWidget {
                 ),
                 Text(
                   description,
-                  style: TextStyle(
-                    color: Colors.grey.shade700,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
                 ),
               ],
             ),

@@ -55,7 +55,7 @@ class ShimmerLoader extends StatelessWidget {
                   Row(
                     children: List.generate(
                       3,
-                          (index) => Expanded(
+                      (index) => Expanded(
                         child: Container(
                           margin: const EdgeInsets.only(right: 8),
                           height: 14,
@@ -81,10 +81,10 @@ class ShimmerLoader extends StatelessWidget {
                         color: Colors.grey.shade400,
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),

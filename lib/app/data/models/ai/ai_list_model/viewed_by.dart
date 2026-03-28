@@ -1,9 +1,5 @@
-
 class ViewedBy {
-  ViewedBy({
-    this.user,
-    this.viewedAt,
-    this.id,});
+  ViewedBy({this.user, this.viewedAt, this.id});
 
   ViewedBy.fromJson(dynamic json) {
     user = json['user'];
@@ -21,5 +17,4 @@ class ViewedBy {
     map['_id'] = id;
     return map;
   }
-
 }

@@ -1,8 +1,5 @@
 class UserModel {
-  UserModel({
-      this.success, 
-      this.data,
-  });
+  UserModel({this.success, this.data});
 
   UserModel.fromJson(dynamic json) {
     success = json['success'];
@@ -19,19 +16,17 @@ class UserModel {
     }
     return map;
   }
-
 }
 
 class Data {
-  Data({
-      this.user, 
-      this.tokens, 
-      this.cookieSettings,});
+  Data({this.user, this.tokens, this.cookieSettings});
 
   Data.fromJson(dynamic json) {
     user = json['user'] != null ? User.fromJson(json['user']) : null;
     tokens = json['tokens'] != null ? Tokens.fromJson(json['tokens']) : null;
-    cookieSettings = json['cookieSettings'] != null ? CookieSettings.fromJson(json['cookieSettings']) : null;
+    cookieSettings = json['cookieSettings'] != null
+        ? CookieSettings.fromJson(json['cookieSettings'])
+        : null;
   }
   User? user;
   Tokens? tokens;
@@ -50,16 +45,16 @@ class Data {
     }
     return map;
   }
-
 }
 
 class CookieSettings {
   CookieSettings({
-      this.expires, 
-      this.httpOnly, 
-      this.sameSite, 
-      this.secure, 
-      this.path,});
+    this.expires,
+    this.httpOnly,
+    this.sameSite,
+    this.secure,
+    this.path,
+  });
 
   CookieSettings.fromJson(dynamic json) {
     expires = json['expires'];
@@ -83,13 +78,10 @@ class CookieSettings {
     map['path'] = path;
     return map;
   }
-
 }
 
 class Tokens {
-  Tokens({
-      this.accessToken, 
-      this.refreshToken,});
+  Tokens({this.accessToken, this.refreshToken});
 
   Tokens.fromJson(dynamic json) {
     accessToken = json['accessToken'];
@@ -104,25 +96,25 @@ class Tokens {
     map['refreshToken'] = refreshToken;
     return map;
   }
-
 }
 
 class User {
   User({
-      this.id, 
-      this.name, 
-      this.email, 
-      this.phone, 
-      this.role, 
-      this.avatar, 
-      this.isEmailVerified, 
-      this.isPhoneVerified, 
-      this.isPremium, 
-      this.premiumExpiresAt, 
-      this.address, 
-      this.preferences, 
-      this.lastLogin, 
-      this.createdAt,});
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+    this.role,
+    this.avatar,
+    this.isEmailVerified,
+    this.isPhoneVerified,
+    this.isPremium,
+    this.premiumExpiresAt,
+    this.address,
+    this.preferences,
+    this.lastLogin,
+    this.createdAt,
+  });
 
   User.fromJson(dynamic json) {
     id = json['_id'];
@@ -135,8 +127,12 @@ class User {
     isPhoneVerified = json['isPhoneVerified'];
     isPremium = json['isPremium'];
     premiumExpiresAt = json['premiumExpiresAt'];
-    address = json['address'] != null ? Address.fromJson(json['address']) : null;
-    preferences = json['preferences'] != null ? Preferences.fromJson(json['preferences']) : null;
+    address = json['address'] != null
+        ? Address.fromJson(json['address'])
+        : null;
+    preferences = json['preferences'] != null
+        ? Preferences.fromJson(json['preferences'])
+        : null;
     lastLogin = json['lastLogin'];
     createdAt = json['createdAt'];
   }
@@ -177,9 +173,7 @@ class User {
     map['createdAt'] = createdAt;
     return map;
   }
-
 }
-
 
 class Preferences {
   PriceRange? priceRange;
@@ -187,17 +181,30 @@ class Preferences {
   List<String>? propertyTypes;
   List<String>? locations;
 
-  Preferences({this.priceRange, this.notifications, this.propertyTypes, this.locations});
+  Preferences({
+    this.priceRange,
+    this.notifications,
+    this.propertyTypes,
+    this.locations,
+  });
 
   factory Preferences.fromJson(Map<String, dynamic> json) {
     return Preferences(
-      priceRange: json['priceRange'] != null ? PriceRange.fromJson(json['priceRange']) : null,
-      notifications: json['notifications'] != null ? Notifications.fromJson(json['notifications']) : null,
+      priceRange: json['priceRange'] != null
+          ? PriceRange.fromJson(json['priceRange'])
+          : null,
+      notifications: json['notifications'] != null
+          ? Notifications.fromJson(json['notifications'])
+          : null,
       propertyTypes: json['propertyTypes'] != null
-          ? List<String>.from((json['propertyTypes'] as List).map((e) => e.toString()))
+          ? List<String>.from(
+              (json['propertyTypes'] as List).map((e) => e.toString()),
+            )
           : null,
       locations: json['locations'] != null
-          ? List<String>.from((json['locations'] as List).map((e) => e.toString()))
+          ? List<String>.from(
+              (json['locations'] as List).map((e) => e.toString()),
+            )
           : null,
     );
   }
@@ -211,10 +218,7 @@ class Preferences {
 }
 
 class Notifications {
-  Notifications({
-      this.email, 
-      this.sms, 
-      this.push,});
+  Notifications({this.email, this.sms, this.push});
 
   Notifications.fromJson(dynamic json) {
     email = json['email'];
@@ -232,13 +236,10 @@ class Notifications {
     map['push'] = push;
     return map;
   }
-
 }
 
 class PriceRange {
-  PriceRange({
-      this.min, 
-      this.max,});
+  PriceRange({this.min, this.max});
 
   PriceRange.fromJson(dynamic json) {
     min = json['min'];
@@ -253,17 +254,10 @@ class PriceRange {
     map['max'] = max;
     return map;
   }
-
 }
 
 class Address {
-  Address({
-      this.country,
-      this.city,
-      this.state,
-      this.street,
-      this.zipCode,
-  });
+  Address({this.country, this.city, this.state, this.street, this.zipCode});
 
   Address.fromJson(dynamic json) {
     country = json['country'];
@@ -287,5 +281,4 @@ class Address {
     map['zipCode'] = zipCode;
     return map;
   }
-
 }

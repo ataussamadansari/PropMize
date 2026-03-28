@@ -2,10 +2,7 @@ import '../properties/lists/pagination.dart';
 import 'ai_list_model/messages.dart';
 
 class ChatHistoryModel {
-  ChatHistoryModel({
-      this.success, 
-      this.data
-  });
+  ChatHistoryModel({this.success, this.data});
 
   ChatHistoryModel.fromJson(dynamic json) {
     success = json['success'];
@@ -22,14 +19,10 @@ class ChatHistoryModel {
     }
     return map;
   }
-
 }
 
 class Data {
-  Data({
-      this.chats, 
-      this.pagination,
-  });
+  Data({this.chats, this.pagination});
 
   Data.fromJson(dynamic json) {
     if (json['chats'] != null) {
@@ -38,7 +31,9 @@ class Data {
         chats?.add(Chats.fromJson(v));
       });
     }
-    pagination = json['pagination'] != null ? Pagination.fromJson(json['pagination']) : null;
+    pagination = json['pagination'] != null
+        ? Pagination.fromJson(json['pagination'])
+        : null;
   }
   List<Chats>? chats;
   Pagination? pagination;
@@ -55,32 +50,29 @@ class Data {
   }
 
   // ✅ Add copyWith
-  Data copyWith({
-    List<Chats>? chats,
-    Pagination? pagination,
-  }) {
+  Data copyWith({List<Chats>? chats, Pagination? pagination}) {
     return Data(
       chats: chats ?? this.chats,
       pagination: pagination ?? this.pagination,
     );
   }
-
 }
 
 class Chats {
   Chats({
-      this.id, 
-      this.user, 
-      this.sessionId, 
-      this.title, 
-      this.messages, 
-      this.status, 
-      this.relatedProperties, 
-      this.relatedLeads, 
-      this.isActive, 
-      this.createdAt, 
-      this.updatedAt, 
-      this.v,});
+    this.id,
+    this.user,
+    this.sessionId,
+    this.title,
+    this.messages,
+    this.status,
+    this.relatedProperties,
+    this.relatedLeads,
+    this.isActive,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
 
   Chats.fromJson(dynamic json) {
     id = json['_id'];
@@ -135,7 +127,9 @@ class Chats {
     }
     map['status'] = status;
     if (relatedProperties != null) {
-      map['relatedProperties'] = relatedProperties?.map((v) => v.toJson()).toList();
+      map['relatedProperties'] = relatedProperties
+          ?.map((v) => v.toJson())
+          .toList();
     }
     if (relatedLeads != null) {
       map['relatedLeads'] = relatedLeads?.map((v) => v.toJson()).toList();
@@ -180,11 +174,8 @@ extension ChatsCopyWith on Chats {
   }
 }
 
-
 class RelatedLeads {
-  RelatedLeads({
-    this.id,
-  });
+  RelatedLeads({this.id});
 
   RelatedLeads.fromJson(dynamic json) {
     id = json['_id'];
@@ -199,10 +190,7 @@ class RelatedLeads {
 }
 
 class RelatedProperties {
-  RelatedProperties({
-      this.id, 
-      this.title, 
-      this.price,});
+  RelatedProperties({this.id, this.title, this.price});
 
   RelatedProperties.fromJson(dynamic json) {
     id = json['_id'];

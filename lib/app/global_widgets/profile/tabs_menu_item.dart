@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class TabsMenuItem extends StatelessWidget {
   final String title;
   final Color color;
@@ -41,15 +42,15 @@ class TabsMenuItem extends StatelessWidget {
                 duration: const Duration(milliseconds: 300),
                 child: isExpanded
                     ? Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                )
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      )
                     : const SizedBox.shrink(),
               ),
             ),
@@ -59,7 +60,6 @@ class TabsMenuItem extends StatelessWidget {
     );
   }
 }
-
 
 /*
 import 'package:flutter/material.dart';

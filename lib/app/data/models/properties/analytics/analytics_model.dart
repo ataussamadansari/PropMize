@@ -1,7 +1,5 @@
 class AnalyticsModel {
-  AnalyticsModel({
-      this.success, 
-      this.data,});
+  AnalyticsModel({this.success, this.data});
 
   AnalyticsModel.fromJson(dynamic json) {
     success = json['success'];
@@ -18,16 +16,16 @@ class AnalyticsModel {
     }
     return map;
   }
-
 }
 
 class Data {
   Data({
-      this.overallStats, 
-      this.propertyAnalytics, 
-      this.periodData, 
-      this.marketInsights, 
-      this.summary,});
+    this.overallStats,
+    this.propertyAnalytics,
+    this.periodData,
+    this.marketInsights,
+    this.summary,
+  });
 
   Data.fromJson(dynamic json) {
     if (json['overallStats'] != null) {
@@ -54,7 +52,9 @@ class Data {
         marketInsights?.add(MarketInsights.fromJson(v));
       });
     }
-    summary = json['summary'] != null ? Summary.fromJson(json['summary']) : null;
+    summary = json['summary'] != null
+        ? Summary.fromJson(json['summary'])
+        : null;
   }
   List<OverallStats>? overallStats;
   List<PropertyAnalytics>? propertyAnalytics;
@@ -68,7 +68,9 @@ class Data {
       map['overallStats'] = overallStats?.map((v) => v.toJson()).toList();
     }
     if (propertyAnalytics != null) {
-      map['propertyAnalytics'] = propertyAnalytics?.map((v) => v.toJson()).toList();
+      map['propertyAnalytics'] = propertyAnalytics
+          ?.map((v) => v.toJson())
+          .toList();
     }
     if (periodData != null) {
       map['periodData'] = periodData?.map((v) => v.toJson()).toList();
@@ -81,15 +83,14 @@ class Data {
     }
     return map;
   }
-
 }
 
 class Summary {
   Summary({
-      this.totalProperties, 
-      this.activeProperties, 
-      this.totalValue, 
-      this.averagePrice,
+    this.totalProperties,
+    this.activeProperties,
+    this.totalValue,
+    this.averagePrice,
   });
 
   Summary.fromJson(dynamic json) {
@@ -111,15 +112,10 @@ class Summary {
     map['averagePrice'] = averagePrice;
     return map;
   }
-
 }
 
 class MarketInsights {
-  MarketInsights({
-      this.title, 
-      this.value, 
-      this.insight, 
-      this.recommendation,});
+  MarketInsights({this.title, this.value, this.insight, this.recommendation});
 
   MarketInsights.fromJson(dynamic json) {
     title = json['title'];
@@ -140,14 +136,10 @@ class MarketInsights {
     map['recommendation'] = recommendation;
     return map;
   }
-
 }
 
 class PeriodData {
-  PeriodData({
-      this.day, 
-      this.views, 
-      this.inquiries,});
+  PeriodData({this.day, this.views, this.inquiries});
 
   PeriodData.fromJson(dynamic json) {
     day = json['day'];
@@ -165,26 +157,26 @@ class PeriodData {
     map['inquiries'] = inquiries;
     return map;
   }
-
 }
 
 class PropertyAnalytics {
   PropertyAnalytics({
-      this.id, 
-      this.title, 
-      this.views, 
-      this.inquiries, 
-      this.favorites, 
-      this.calls, 
-      this.likes, 
-      this.conversionRate, 
-      this.converted, 
-      this.daysListed, 
-      this.status, 
-      this.propertyType, 
-      this.listingType, 
-      this.location, 
-      this.price,});
+    this.id,
+    this.title,
+    this.views,
+    this.inquiries,
+    this.favorites,
+    this.calls,
+    this.likes,
+    this.conversionRate,
+    this.converted,
+    this.daysListed,
+    this.status,
+    this.propertyType,
+    this.listingType,
+    this.location,
+    this.price,
+  });
 
   PropertyAnalytics.fromJson(dynamic json) {
     id = json['id'];
@@ -238,16 +230,10 @@ class PropertyAnalytics {
     map['price'] = price;
     return map;
   }
-
 }
 
 class OverallStats {
-  OverallStats({
-      this.label, 
-      this.value, 
-      this.change, 
-      this.trend, 
-      this.icon,});
+  OverallStats({this.label, this.value, this.change, this.trend, this.icon});
 
   OverallStats.fromJson(dynamic json) {
     label = json['label'];
@@ -271,5 +257,4 @@ class OverallStats {
     map['icon'] = icon;
     return map;
   }
-
 }

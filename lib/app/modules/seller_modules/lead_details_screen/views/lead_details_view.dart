@@ -16,10 +16,12 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
     return Scaffold(
       appBar: AppBar(
         title: Obx(() {
-          if (controller.isLoading.value || controller.leadDetails.value == null) {
+          if (controller.isLoading.value ||
+              controller.leadDetails.value == null) {
             return const Text("Lead Details");
           }
-          final leadName = controller.leadDetails.value!.data!.buyer!.name ?? "N/A";
+          final leadName =
+              controller.leadDetails.value!.data!.buyer!.name ?? "N/A";
           return Text("Details for $leadName");
         }),
       ),
@@ -33,7 +35,10 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(controller.errorMessage.value, style: const TextStyle(color: Colors.red)),
+                Text(
+                  controller.errorMessage.value,
+                  style: const TextStyle(color: Colors.red),
+                ),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () => controller.retryFetch(),
@@ -72,7 +77,10 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
       spacing: 8.0,
       children: [
         _buildChip("Status: ${lead.status!.capitalizeFirst}", Colors.purple),
-        _buildChip("Priority: ${lead.priority!.capitalizeFirst}", Colors.amber.shade700),
+        _buildChip(
+          "Priority: ${lead.priority!.capitalizeFirst}",
+          Colors.amber.shade700,
+        ),
         _buildChip("Source: ${lead.source!.capitalizeFirst}", Colors.green),
         _buildChip(
           "Created: ${DateTimeHelper.formatDate(lead.createdAt!)}",
@@ -84,7 +92,10 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
 
   Widget _buildChip(String label, Color color) {
     return Chip(
-      label: Text(label, style: const TextStyle(color: Colors.white, fontSize: 14)),
+      label: Text(
+        label,
+        style: const TextStyle(color: Colors.white, fontSize: 14),
+      ),
       backgroundColor: color,
       padding: const EdgeInsets.all(8.0),
       visualDensity: VisualDensity.compact,
@@ -97,20 +108,17 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          OutlinedButton(
-              onPressed: () {},
-              child: const Text("Update Status")
-          ),
+          OutlinedButton(onPressed: () {}, child: const Text("Update Status")),
           const SizedBox(width: 8),
-          OutlinedButton(
-              onPressed: () {},
-              child: const Text("Add Follow-up")
-          ),
+          OutlinedButton(onPressed: () {}, child: const Text("Add Follow-up")),
           const SizedBox(width: 8),
           ElevatedButton(
             onPressed: () {},
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
-            child: const Text("Converted", style: TextStyle(color: Colors.white)),
+            child: const Text(
+              "Converted",
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -126,14 +134,23 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Buyer Information", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text(
+              "Buyer Information",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const Divider(height: 24),
             _buildInfoRow("Name:", lead.buyer?.name ?? 'N/A'),
             _buildInfoRow("Email:", lead.buyer?.email ?? 'N/A'),
             _buildInfoRow("Phone:", lead.buyer?.phone ?? 'N/A'),
             const SizedBox(height: 12),
-            _buildInfoRow("Initial Message:", lead.message ?? 'No message provided.'),
-            _buildInfoRow("Contact Method:", lead.buyerContact?.contactMethod ?? 'N/A'),
+            _buildInfoRow(
+              "Initial Message:",
+              lead.message ?? 'No message provided.',
+            ),
+            _buildInfoRow(
+              "Contact Method:",
+              lead.buyerContact?.contactMethod ?? 'N/A',
+            ),
           ],
         ),
       ),
@@ -149,7 +166,10 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Follow-up History", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text(
+              "Follow-up History",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
             const Divider(height: 24),
             // This is static data as per the UI image. You can replace it with a ListView.builder if you have a list of follow-ups.
             _buildInfoRow("Date:", "Oct 23, 2025 10:22"),
@@ -169,7 +189,9 @@ class LeadDetailsView extends GetView<LeadDetailsController> {
         children: [
           Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(width: 8),
-          Expanded(child: Text(value, style: TextStyle(color: Colors.grey.shade700))),
+          Expanded(
+            child: Text(value, style: TextStyle(color: Colors.grey.shade700)),
+          ),
         ],
       ),
     );

@@ -41,7 +41,10 @@ class ShimmerDashboardView extends StatelessWidget {
     );
   }
 
-  Widget _buildShimmerContainer({required double width, required double height}) {
+  Widget _buildShimmerContainer({
+    required double width,
+    required double height,
+  }) {
     return Shimmer.fromColors(
       baseColor: Colors.grey[300]!,
       highlightColor: Colors.grey[100]!,
@@ -69,7 +72,6 @@ class ShimmerDashboardView extends StatelessWidget {
     );
   }
 }
-
 
 /*
 

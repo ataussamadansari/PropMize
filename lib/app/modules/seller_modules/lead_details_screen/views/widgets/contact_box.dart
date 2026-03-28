@@ -17,16 +17,16 @@ class ContactBox extends StatelessWidget {
       spacing: 8.0,
       children: [
         SizedBox(
-            width: double.infinity,
-            height: 50,
-            child: ElevatedButton.icon(
-                onPressed: () => _showStatusUpdateSheet(context),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16.0),
-                ),
-                icon: Icon(Icons.remove_red_eye_outlined),
-                label: Text("Update Lead Status")
-            )
+          width: double.infinity,
+          height: 50,
+          child: ElevatedButton.icon(
+            onPressed: () => _showStatusUpdateSheet(context),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16.0),
+            ),
+            icon: Icon(Icons.remove_red_eye_outlined),
+            label: Text("Update Lead Status"),
+          ),
         ),
         Row(
           children: [

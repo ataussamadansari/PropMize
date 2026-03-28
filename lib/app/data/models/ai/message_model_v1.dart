@@ -1,7 +1,5 @@
 class MessageModelV1 {
-  MessageModelV1({
-      this.success, 
-      this.data,});
+  MessageModelV1({this.success, this.data});
 
   MessageModelV1.fromJson(dynamic json) {
     success = json['success'];
@@ -18,16 +16,16 @@ class MessageModelV1 {
     }
     return map;
   }
-
 }
 
 class Data {
   Data({
-      this.role, 
-      this.content, 
-      this.timestamp, 
-      this.properties, 
-      this.suggestions,});
+    this.role,
+    this.content,
+    this.timestamp,
+    this.properties,
+    this.suggestions,
+  });
 
   Data.fromJson(dynamic json) {
     role = json['role'];
@@ -39,7 +37,9 @@ class Data {
         properties?.add(Properties.fromJson(v));
       });
     }
-    suggestions = json['suggestions'] != null ? json['suggestions'].cast<String>() : [];
+    suggestions = json['suggestions'] != null
+        ? json['suggestions'].cast<String>()
+        : [];
   }
   String? role;
   String? content;
@@ -58,18 +58,18 @@ class Data {
     map['suggestions'] = suggestions;
     return map;
   }
-
 }
 
 class Properties {
   Properties({
-      this.id, 
-      this.title, 
-      this.price, 
-      this.images, 
-      this.address, 
-      this.likes, 
-      this.views,});
+    this.id,
+    this.title,
+    this.price,
+    this.images,
+    this.address,
+    this.likes,
+    this.views,
+  });
 
   Properties.fromJson(dynamic json) {
     id = json['_id'];
@@ -99,5 +99,4 @@ class Properties {
     map['views'] = views;
     return map;
   }
-
 }

@@ -1,49 +1,30 @@
+class NearbyPlaces {
+  NearbyPlaces({this.schools, this.hospitals, this.malls, this.transport});
 
-class NearbyPlaces
-{
-  NearbyPlaces({
-    this.schools,
-    this.hospitals,
-    this.malls,
-    this.transport});
-
-  NearbyPlaces.fromJson(dynamic json)
-  {
-    if (json['schools'] != null)
-    {
+  NearbyPlaces.fromJson(dynamic json) {
+    if (json['schools'] != null) {
       schools = [];
-      json['schools'].forEach((v)
-      {
+      json['schools'].forEach((v) {
         schools?.add(Schools.fromJson(v));
-      }
-      );
+      });
     }
-    if (json['hospitals'] != null)
-    {
+    if (json['hospitals'] != null) {
       hospitals = [];
-      json['hospitals'].forEach((v)
-      {
+      json['hospitals'].forEach((v) {
         hospitals?.add(Hospitals.fromJson(v));
-      }
-      );
+      });
     }
-    if (json['malls'] != null)
-    {
+    if (json['malls'] != null) {
       malls = [];
-      json['malls'].forEach((v)
-      {
+      json['malls'].forEach((v) {
         malls?.add(Malls.fromJson(v));
-      }
-      );
+      });
     }
-    if (json['transport'] != null)
-    {
+    if (json['transport'] != null) {
       transport = [];
-      json['transport'].forEach((v)
-      {
+      json['transport'].forEach((v) {
         transport?.add(Transport.fromJson(v));
-      }
-      );
+      });
     }
   }
   List<Schools>? schools;
@@ -51,41 +32,28 @@ class NearbyPlaces
   List<Malls>? malls;
   List<Transport>? transport;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    if (schools != null)
-    {
+    if (schools != null) {
       map['schools'] = schools?.map((v) => v.toJson()).toList();
     }
-    if (hospitals != null)
-    {
+    if (hospitals != null) {
       map['hospitals'] = hospitals?.map((v) => v.toJson()).toList();
     }
-    if (malls != null)
-    {
+    if (malls != null) {
       map['malls'] = malls?.map((v) => v.toJson()).toList();
     }
-    if (transport != null)
-    {
+    if (transport != null) {
       map['transport'] = transport?.map((v) => v.toJson()).toList();
     }
     return map;
   }
-
 }
 
+class Transport {
+  Transport({this.name, this.distance, this.unit, this.id});
 
-class Transport
-{
-  Transport({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id});
-
-  Transport.fromJson(dynamic json)
-  {
+  Transport.fromJson(dynamic json) {
     name = json['name'];
     distance = json['distance'];
     unit = json['unit'];
@@ -96,8 +64,7 @@ class Transport
   String? unit;
   String? id;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['name'] = name;
     map['distance'] = distance;
@@ -107,19 +74,12 @@ class Transport
     }
     return map;
   }
-
 }
 
-class Malls
-{
-  Malls({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id});
+class Malls {
+  Malls({this.name, this.distance, this.unit, this.id});
 
-  Malls.fromJson(dynamic json)
-  {
+  Malls.fromJson(dynamic json) {
     name = json['name'];
     distance = json['distance'];
     unit = json['unit'];
@@ -130,8 +90,7 @@ class Malls
   String? unit;
   String? id;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['name'] = name;
     map['distance'] = distance;
@@ -141,19 +100,12 @@ class Malls
     }
     return map;
   }
-
 }
 
-class Hospitals
-{
-  Hospitals({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id});
+class Hospitals {
+  Hospitals({this.name, this.distance, this.unit, this.id});
 
-  Hospitals.fromJson(dynamic json)
-  {
+  Hospitals.fromJson(dynamic json) {
     name = json['name'];
     distance = json['distance'];
     unit = json['unit'];
@@ -164,8 +116,7 @@ class Hospitals
   String? unit;
   String? id;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['name'] = name;
     map['distance'] = distance;
@@ -175,19 +126,12 @@ class Hospitals
     }
     return map;
   }
-
 }
 
-class Schools
-{
-  Schools({
-    this.name,
-    this.distance,
-    this.unit,
-    this.id});
+class Schools {
+  Schools({this.name, this.distance, this.unit, this.id});
 
-  Schools.fromJson(dynamic json)
-  {
+  Schools.fromJson(dynamic json) {
     name = json['name'];
     distance = json['distance'];
     unit = json['unit'];
@@ -198,8 +142,7 @@ class Schools
   String? unit;
   String? id;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['name'] = name;
     map['distance'] = distance;
@@ -209,5 +152,4 @@ class Schools
     }
     return map;
   }
-
 }

@@ -15,12 +15,14 @@ class PricingCardItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final basePrice = pricing?.basePrice ?? price;
 
-
     return Container(
       padding: const EdgeInsets.all(8.0),
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
       decoration: BoxDecoration(
-        border: Border.all(color: context.theme.colorScheme.surfaceContainerHighest, width: 1),
+        border: Border.all(
+          color: context.theme.colorScheme.surfaceContainerHighest,
+          width: 1,
+        ),
         borderRadius: BorderRadius.circular(8.0),
         color: context.theme.cardColor,
       ),
@@ -31,13 +33,16 @@ class PricingCardItem extends StatelessWidget {
             children: [
               Text(
                 '${AppHelpers.formatCurrency(basePrice ?? 0)} ${currency ?? 'INR'}',
-                style: context.textTheme.headlineMedium?.copyWith(color: Colors.green),
+                style: context.textTheme.headlineMedium?.copyWith(
+                  color: Colors.green,
+                ),
               ),
               if (pricing!.basePrice != null)
                 Text(" /Month", style: context.textTheme.bodySmall),
             ],
           ),
-          if (pricing!.maintenanceCharges != null || pricing!.securityDeposit != null) ...[
+          if (pricing!.maintenanceCharges != null ||
+              pricing!.securityDeposit != null) ...[
             Divider(color: context.theme.colorScheme.surfaceContainerHighest),
             Row(
               children: [
@@ -78,8 +83,10 @@ class PricingSubCardItem extends StatelessWidget {
         children: [
           Text(
             title,
-            style: context.textTheme.bodyMedium
-                ?.copyWith(color: Colors.grey, fontWeight: FontWeight.bold),
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: Colors.grey,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
           Row(
@@ -87,9 +94,12 @@ class PricingSubCardItem extends StatelessWidget {
             children: [
               Text(
                 "₹${amount ?? 0}",
-                style: context.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.bold),
+                style: context.textTheme.displaySmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              if (title == "Maintenance") Text(" /Month", style: context.textTheme.bodySmall),
+              if (title == "Maintenance")
+                Text(" /Month", style: context.textTheme.bodySmall),
             ],
           ),
         ],
@@ -97,7 +107,6 @@ class PricingSubCardItem extends StatelessWidget {
     );
   }
 }
-
 
 /*class PricingCardItem extends StatelessWidget
 {
@@ -115,14 +124,14 @@ class PricingSubCardItem extends StatelessWidget {
             border: BoxBorder.all(color: context.theme.colorScheme.surfaceContainerHighest, width: 1),
             borderRadius: BorderRadius.circular(8.0),
             color: context.theme.cardColor,
-            *//*boxShadow: [
+            */ /*boxShadow: [
               BoxShadow(
                   color: Colors.black.withOpacity(0.1),
                   blurRadius: 10,
                   spreadRadius: 10,
                   offset: const Offset(1, 1)
               )
-            ]*//*
+            ]*/ /*
         ),
         child: Column(
             children: [
@@ -188,4 +197,3 @@ class PricingSubCardItem extends StatelessWidget
     );
   }
 }*/
-

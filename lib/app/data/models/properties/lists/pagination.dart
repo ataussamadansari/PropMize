@@ -1,14 +1,7 @@
-class Pagination
-{
-  Pagination({
-    this.page,
-    this.limit,
-    this.total,
-    this.pages
-  });
+class Pagination {
+  Pagination({this.page, this.limit, this.total, this.pages});
 
-  Pagination.fromJson(dynamic json)
-  {
+  Pagination.fromJson(dynamic json) {
     page = json['page'];
     limit = json['limit'];
     total = json['total'];
@@ -19,8 +12,7 @@ class Pagination
   int? total;
   int? pages;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['page'] = page;
     map['limit'] = limit;
@@ -28,5 +20,4 @@ class Pagination
     map['pages'] = pages;
     return map;
   }
-
 }

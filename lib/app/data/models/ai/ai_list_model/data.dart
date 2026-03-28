@@ -29,7 +29,7 @@ class Data {
       });
     }
     status = json['status'];
-   /* if (json['relatedProperties'] != null) {
+    /* if (json['relatedProperties'] != null) {
       relatedProperties = [];
       json['relatedProperties'].forEach((v) {
         relatedProperties?.add(RelatedProperties.fromJson(v));

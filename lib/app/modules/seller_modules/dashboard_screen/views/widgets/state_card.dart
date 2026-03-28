@@ -39,11 +39,13 @@ class StateCard extends StatelessWidget {
                 Flexible(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center, // Center vertically
+                    mainAxisAlignment:
+                        MainAxisAlignment.center, // Center vertically
                     mainAxisSize: MainAxisSize.min, // prevents overflow
                     children: [
                       FittedBox(
-                        fit: BoxFit.scaleDown, // scales down text if space is tight
+                        fit: BoxFit
+                            .scaleDown, // scales down text if space is tight
                         child: Text(
                           value,
                           style: TextStyle(
@@ -67,10 +69,14 @@ class StateCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8), // Add spacing to prevent text from touching the icon
+                const SizedBox(
+                  width: 8,
+                ), // Add spacing to prevent text from touching the icon
                 // ✅ Right side icon container
                 Container(
-                  padding: EdgeInsets.all(isSmall ? 8 : 10), // Reduce icon padding
+                  padding: EdgeInsets.all(
+                    isSmall ? 8 : 10,
+                  ), // Reduce icon padding
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
@@ -90,7 +96,6 @@ class StateCard extends StatelessWidget {
     );
   }
 }
-
 
 // ==============================================================
 /*
@@ -174,7 +179,6 @@ class StateCard extends StatelessWidget {
   }
 }
 */
-
 
 /*
 import 'package:flutter/material.dart';

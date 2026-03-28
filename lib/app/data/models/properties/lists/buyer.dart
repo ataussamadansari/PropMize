@@ -1,14 +1,7 @@
+class Buyer {
+  Buyer({this.id, this.phone, this.email, this.name});
 
-class Buyer
-{
-  Buyer({
-    this.id,
-    this.phone,
-    this.email,
-    this.name});
-
-  Buyer.fromJson(dynamic json)
-  {
+  Buyer.fromJson(dynamic json) {
     id = json['_id'];
     phone = json['phone'];
     email = json['email'];
@@ -19,8 +12,7 @@ class Buyer
   String? email;
   String? name;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['_id'] = id;
     map['phone'] = phone;
@@ -28,5 +20,4 @@ class Buyer
     map['name'] = name;
     return map;
   }
-
 }

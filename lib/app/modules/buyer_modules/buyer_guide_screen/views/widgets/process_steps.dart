@@ -22,12 +22,14 @@ class ProcessSteps extends StatelessWidget {
         _BuildProcessStep(
           step: 1,
           title: 'Budget Planning',
-          description: 'Apna budget fix karein, home loan eligibility check karein',
+          description:
+              'Apna budget fix karein, home loan eligibility check karein',
         ),
         _BuildProcessStep(
           step: 2,
           title: 'Location Research',
-          description: 'Area ki facilities, connectivity aur future development dekhein',
+          description:
+              'Area ki facilities, connectivity aur future development dekhein',
         ),
         _BuildProcessStep(
           step: 3,
@@ -37,7 +39,8 @@ class ProcessSteps extends StatelessWidget {
         _BuildProcessStep(
           step: 4,
           title: 'Site Visit & Inspection',
-          description: 'Personal visit karein, construction quality check karein',
+          description:
+              'Personal visit karein, construction quality check karein',
         ),
         _BuildProcessStep(
           step: 5,
@@ -47,7 +50,8 @@ class ProcessSteps extends StatelessWidget {
         _BuildProcessStep(
           step: 6,
           title: 'Loan & Payment',
-          description: 'Home loan process start karein aur payment plan final karein',
+          description:
+              'Home loan process start karein aur payment plan final karein',
         ),
         _BuildProcessStep(
           step: 7,
@@ -115,13 +119,12 @@ class _BuildProcessStep extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: context.textTheme.headlineMedium!.copyWith(color: AppColors.primary)
+                  style: context.textTheme.headlineMedium!.copyWith(
+                    color: AppColors.primary,
+                  ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  description,
-                  style: context.textTheme.bodyMedium
-                ),
+                Text(description, style: context.textTheme.bodyMedium),
               ],
             ),
           ),

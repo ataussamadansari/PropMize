@@ -1,9 +1,5 @@
-
 class RelatedLeads {
-  RelatedLeads({
-    this.id,
-    this.name,
-    this.phone,});
+  RelatedLeads({this.id, this.name, this.phone});
 
   RelatedLeads.fromJson(dynamic json) {
     id = json['_id'];
@@ -21,5 +17,4 @@ class RelatedLeads {
     map['phone'] = phone;
     return map;
   }
-
 }

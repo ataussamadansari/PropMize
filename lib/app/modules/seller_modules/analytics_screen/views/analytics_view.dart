@@ -22,7 +22,12 @@ class AnalyticsView extends GetView<AnalyticsController> {
             return const AnalyticsShimmerView();
           }
           if (controller.hasError.value) {
-            return Center(child: Text(controller.errorMessage.value, style: const TextStyle(color: Colors.red)));
+            return Center(
+              child: Text(
+                controller.errorMessage.value,
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
           }
           if (controller.analyticsData.value == null) {
             return const Center(child: Text("No analytics data available."));
@@ -37,15 +42,20 @@ class AnalyticsView extends GetView<AnalyticsController> {
               children: [
                 _buildFilterChips(),
                 const SizedBox(height: 24),
-                if (data.overallStats != null) OverallStatsGrid(stats: data.overallStats!),
+                if (data.overallStats != null)
+                  OverallStatsGrid(stats: data.overallStats!),
                 const SizedBox(height: 24),
-                if (data.periodData != null) ViewsInquiriesChart(periodData: data.periodData!),
+                if (data.periodData != null)
+                  ViewsInquiriesChart(periodData: data.periodData!),
                 const SizedBox(height: 24),
-                if (data.periodData != null) PerformanceByDay(periodData: data.periodData!),
+                if (data.periodData != null)
+                  PerformanceByDay(periodData: data.periodData!),
                 const SizedBox(height: 24),
-                if (data.propertyAnalytics != null) PropertyPerformanceList(properties: data.propertyAnalytics!),
+                if (data.propertyAnalytics != null)
+                  PropertyPerformanceList(properties: data.propertyAnalytics!),
                 const SizedBox(height: 24),
-                if (data.marketInsights != null) MarketInsightsGrid(insights: data.marketInsights!),
+                if (data.marketInsights != null)
+                  MarketInsightsGrid(insights: data.marketInsights!),
                 const SizedBox(height: 24),
                 _buildUpgradeCard(context),
               ],
@@ -85,7 +95,9 @@ class AnalyticsView extends GetView<AnalyticsController> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20.0),
                 side: BorderSide(
-                  color: isSelected ? Get.theme.primaryColor : Colors.grey.shade300,
+                  color: isSelected
+                      ? Get.theme.primaryColor
+                      : Colors.grey.shade300,
                 ),
               ),
               showCheckmark: false,
@@ -96,7 +108,6 @@ class AnalyticsView extends GetView<AnalyticsController> {
     );
   }
 
-
   Widget _buildUpgradeCard(BuildContext context) {
     return Card(
       elevation: 2,
@@ -105,9 +116,18 @@ class AnalyticsView extends GetView<AnalyticsController> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            Text("Want More Detailed Analytics?", style: context.textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.w600)),
+            Text(
+              "Want More Detailed Analytics?",
+              style: context.textTheme.headlineMedium!.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             const SizedBox(height: 8),
-            Text("Upgrade to Premium for advanced insights, competitor analysis, and personalized recommendations.", textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+            Text(
+              "Upgrade to Premium for advanced insights, competitor analysis, and personalized recommendations.",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey[600]),
+            ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: () {},
@@ -121,11 +141,10 @@ class AnalyticsView extends GetView<AnalyticsController> {
               ),
               icon: const Icon(CupertinoIcons.person_2),
               label: const Text("Schedule Consultation"),
-            )
+            ),
           ],
         ),
       ),
     );
   }
 }
-

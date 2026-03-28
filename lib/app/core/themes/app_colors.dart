@@ -34,7 +34,6 @@ class AppColors {
   static const Color borderDark = Color(0xFF424242);
   static const Color errorDark = Color(0xFFCF6679);
 
-
   // Semantic Colors
   static const Color success = Color(0xFF4CAF50);
   static const Color warning = Color(0xFFFFC107);
@@ -57,7 +56,6 @@ class AppColors {
 
   // Shadow Colors
   static const Color shadow = Color(0x1A000000);
-
 
   // Gradient Colors
   static const Gradient primaryGradient = LinearGradient(

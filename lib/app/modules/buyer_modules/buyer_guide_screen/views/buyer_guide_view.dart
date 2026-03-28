@@ -41,7 +41,10 @@ class BuyerGuideView extends GetView<BuyerGuideController> {
             children: [
               // Process Steps
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 24.0,
+                ),
                 child: ProcessSteps(),
               ),
 
@@ -99,11 +102,7 @@ class BuyerGuideView extends GetView<BuyerGuideController> {
           padding: const EdgeInsets.fromLTRB(16.0, 24.0, 16.0, 16.0),
           child: Row(
             children: [
-              Icon(
-                icon,
-                color: color,
-                size: 28,
-              ),
+              Icon(icon, color: color, size: 28),
               const SizedBox(width: 12),
               Text(
                 title,
@@ -249,7 +248,6 @@ class BuyerGuideView extends GetView<BuyerGuideController> {
     );
   }
 }*/
-
 
 //===========
 /*

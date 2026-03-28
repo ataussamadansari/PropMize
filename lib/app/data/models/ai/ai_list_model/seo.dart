@@ -1,9 +1,5 @@
-
 class Seo {
-  Seo({
-    this.metaTitle,
-    this.metaDescription,
-    this.slug,});
+  Seo({this.metaTitle, this.metaDescription, this.slug});
 
   Seo.fromJson(dynamic json) {
     metaTitle = json['metaTitle'];
@@ -21,5 +17,4 @@ class Seo {
     map['slug'] = slug;
     return map;
   }
-
 }

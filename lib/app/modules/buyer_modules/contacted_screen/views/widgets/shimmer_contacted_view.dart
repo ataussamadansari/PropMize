@@ -13,10 +13,10 @@ class ShimmerContactedView extends GetView<ContactedController> {
       itemBuilder: (context, index) {
         return Container(
           decoration: BoxDecoration(
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey[900]
-                  : Colors.white,
-              borderRadius: BorderRadius.circular(12)
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey[900]
+                : Colors.white,
+            borderRadius: BorderRadius.circular(12),
           ),
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Padding(

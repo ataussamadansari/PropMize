@@ -20,7 +20,6 @@ class MyPropertyController extends GetxController {
 
   final RxInt limit = 10.obs;
 
-
   @override
   void onInit() {
     super.onInit();
@@ -54,12 +53,9 @@ class MyPropertyController extends GetxController {
       if (response.success && response.data != null) {
         final newProperties = response.data!.data ?? [];
 
-        if (isRefresh)
-        {
+        if (isRefresh) {
           properties.value = newProperties;
-        }
-        else
-        {
+        } else {
           properties.addAll(newProperties);
         }
 
@@ -89,23 +85,23 @@ class MyPropertyController extends GetxController {
         status.success = response.success;
 
         AppHelpers.showSnackBar(
-            title: status.message!.capitalizeFirst.toString(),
-            message: 'Property deleted successfully.',
-          isError: false
+          title: status.message!.capitalizeFirst.toString(),
+          message: 'Property deleted successfully.',
+          isError: false,
         );
         refreshProperties();
       } else {
         AppHelpers.showSnackBar(
-            title: "Property Deletion Failed",
-            message: "Property could not be deleted. ${response.message}",
-          isError: true
+          title: "Property Deletion Failed",
+          message: "Property could not be deleted. ${response.message}",
+          isError: true,
         );
       }
     } catch (e) {
       AppHelpers.showSnackBar(
-          title: "Property Deletion Error",
-          message: "An error occurred while deleting the property: $e",
-        isError: true
+        title: "Property Deletion Error",
+        message: "An error occurred while deleting the property: $e",
+        isError: true,
       );
     }
   }
@@ -113,7 +109,6 @@ class MyPropertyController extends GetxController {
   void refreshProperties() {
     loadMyProperties(isRefresh: true);
   }
-
 
   //--------------------------------------------------------------------------
   /// Navigation Methods
@@ -127,15 +122,17 @@ class MyPropertyController extends GetxController {
     _loadPropertyForEditing(property, sellRentController);
   }
 
-  Future<void> _loadPropertyForEditing(Data property, EditSellRentPropertyController controller) async {
+  Future<void> _loadPropertyForEditing(
+    Data property,
+    EditSellRentPropertyController controller,
+  ) async {
     controller.loadPropertyForEditing(property);
 
     // Navigate to edit screen
     Get.toNamed('/edit-sell-rent-property');
   }
 
-  void navigateToPropertyDetails(String propertyId)
-  {
+  void navigateToPropertyDetails(String propertyId) {
     Get.toNamed('/product/$propertyId');
   }
 }

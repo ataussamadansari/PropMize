@@ -29,7 +29,12 @@ class CustomTextField extends StatelessWidget {
             text: labelText,
             style: const TextStyle(fontWeight: FontWeight.w500),
             children: isRequired
-                ? [const TextSpan(text: ' *', style: TextStyle(color: Colors.red))]
+                ? [
+                    const TextSpan(
+                      text: ' *',
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ]
                 : [],
           ),
         ),
@@ -38,7 +43,9 @@ class CustomTextField extends StatelessWidget {
           controller: controller,
           maxLines: maxLines,
           keyboardType: isNumeric ? TextInputType.number : TextInputType.text,
-          inputFormatters: isNumeric ? [FilteringTextInputFormatter.digitsOnly] : [],
+          inputFormatters: isNumeric
+              ? [FilteringTextInputFormatter.digitsOnly]
+              : [],
           decoration: InputDecoration(
             hintText: hintText ?? 'e.g. ...',
             border: OutlineInputBorder(
@@ -49,7 +56,10 @@ class CustomTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(color: Colors.grey.shade300),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
           ),
           validator: (value) {
             if (isRequired && (value == null || value.isEmpty)) {

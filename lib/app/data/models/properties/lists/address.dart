@@ -1,5 +1,4 @@
-class Address
-{
+class Address {
   Address({
     this.street,
     this.area,
@@ -7,10 +6,10 @@ class Address
     this.state,
     this.zipCode,
     this.country,
-    this.landmark});
+    this.landmark,
+  });
 
-  Address.fromJson(dynamic json)
-  {
+  Address.fromJson(dynamic json) {
     street = json['street'];
     area = json['area'];
     city = json['city'];
@@ -27,8 +26,7 @@ class Address
   String? country;
   String? landmark;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['street'] = street;
     map['area'] = area;
@@ -39,5 +37,4 @@ class Address
     map['landmark'] = landmark;
     return map;
   }
-
 }

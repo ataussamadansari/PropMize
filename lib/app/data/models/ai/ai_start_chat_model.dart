@@ -1,10 +1,7 @@
 import 'ai_list_model/data.dart';
 
 class AiStartChatModel {
-  AiStartChatModel({
-    this.success,
-    this.data,
-  });
+  AiStartChatModel({this.success, this.data});
 
   AiStartChatModel.fromJson(dynamic json) {
     success = json['success'];
@@ -22,11 +19,6 @@ class AiStartChatModel {
     return map;
   }
 }
-
-
-
-
-
 
 /*
 import 'package:prop_mize/app/data/models/ai/chat_history_model.dart';

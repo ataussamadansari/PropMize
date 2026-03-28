@@ -48,37 +48,123 @@ import '../modules/seller_modules/seller_main_screen/bindings/seller_main_bindin
 import '../modules/seller_modules/seller_main_screen/views/seller_main_view.dart';
 import 'app_routes.dart';
 
-class AppPages
-{
-    static final routes = [
+class AppPages {
+  static final routes = [
+    /// Common -
+    GetPage(
+      name: Routes.allListing,
+      page: () => AllListingView(isSeller: true),
+      binding: AllListingBinding(),
+    ),
+    GetPage(
+      name: Routes.helpAndSupport,
+      page: () => HelpAndSupportView(),
+      binding: HelpAndSupportBinding(),
+    ),
+    GetPage(name: Routes.home, page: () => HomeView(), binding: HomeBinding()),
+    GetPage(
+      name: Routes.notification,
+      page: () => NotificationView(),
+      binding: NotificationBinding(),
+    ),
+    GetPage(
+      name: Routes.productDetails,
+      page: () => ProductDetailsView(),
+      binding: ProductDetailsBinding(),
+    ),
+    GetPage(
+      name: Routes.profile,
+      page: () => ProfileView(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: Routes.splash,
+      page: () => SplashView(),
+      binding: SplashBinding(),
+    ),
 
-        /// Common -
-        GetPage(name: Routes.allListing, page: () => AllListingView(isSeller: true), binding: AllListingBinding()),
-        GetPage(name: Routes.helpAndSupport, page: () => HelpAndSupportView(), binding: HelpAndSupportBinding()),
-        GetPage(name: Routes.home, page: () => HomeView(), binding: HomeBinding()),
-        GetPage(name: Routes.notification, page: () => NotificationView(), binding: NotificationBinding()),
-        GetPage(name: Routes.productDetails, page: () => ProductDetailsView(), binding: ProductDetailsBinding()),
-        GetPage(name: Routes.profile, page: () => ProfileView(), binding: ProfileBinding()),
-        GetPage(name: Routes.splash, page: () => SplashView(), binding: SplashBinding()),
+    /// Buyer -
+    GetPage(
+      name: Routes.buyerMain,
+      page: () => BuyerMainView(),
+      binding: BuyerMainBinding(),
+    ),
+    GetPage(
+      name: Routes.assistantChat,
+      page: () => AssistantChatView(),
+      binding: AssistantChatBinding(),
+    ),
+    GetPage(
+      name: Routes.buyerGuide,
+      page: () => BuyerGuideView(),
+      binding: BuyerGuideBinding(),
+    ),
+    GetPage(
+      name: Routes.contacted,
+      page: () => ContactedView(),
+      binding: ContactedBinding(),
+    ),
+    GetPage(
+      name: Routes.recentViewed,
+      page: () => RecentViewedView(),
+      binding: RecentViewedBinding(),
+    ),
+    GetPage(
+      name: Routes.saveProperties,
+      page: () => SavedPropertiesView(),
+      binding: SavedPropertiesBinding(),
+    ),
 
-        /// Buyer -
-        GetPage(name: Routes.buyerMain, page: () => BuyerMainView(), binding: BuyerMainBinding()),
-        GetPage(name: Routes.assistantChat, page: () => AssistantChatView(), binding: AssistantChatBinding()),
-        GetPage(name: Routes.buyerGuide, page: () => BuyerGuideView(), binding: BuyerGuideBinding()),
-        GetPage(name: Routes.contacted, page: () => ContactedView(), binding: ContactedBinding()),
-        GetPage(name: Routes.recentViewed, page: () => RecentViewedView(), binding: RecentViewedBinding()),
-        GetPage(name: Routes.saveProperties, page: () => SavedPropertiesView(), binding: SavedPropertiesBinding()),
-
-        /// Seller -
-        GetPage(name: Routes.sellerMain, page: () => SellerMainView(), binding: SellerMainBinding()),
-        GetPage(name: Routes.analytics, page: () => AnalyticsView(), binding: AnalyticsBinding()),
-        GetPage(name: Routes.dashboard, page: () => DashboardView(), binding: DashboardBinding()),
-        GetPage(name: Routes.leads, page: () => LeadsView(), binding: LeadsBinding()),
-        GetPage(name: Routes.leadDetails, page: () => LeadDetailsView(), binding: LeadDetailsBinding()),
-        GetPage(name: Routes.myProperty, page: () => MyPropertyView(), binding: MyPropertyBinding()),
-        GetPage(name: Routes.plans, page: () => PlansView(), binding: PlansBinding()),
-        GetPage(name: Routes.sellRentProperty, page: () => SellRentPropertyView(), binding: SellRentPropertyBinding()),
-        GetPage(name: Routes.editSellRentProperty, page: () => EditSellRentPropertyView(), binding: EditSellRentPropertyBinding()),
-        GetPage(name: Routes.sellerGuide, page: () => SellerGuideView(), binding: SellerGuideBinding()),
-    ];
+    /// Seller -
+    GetPage(
+      name: Routes.sellerMain,
+      page: () => SellerMainView(),
+      binding: SellerMainBinding(),
+    ),
+    GetPage(
+      name: Routes.analytics,
+      page: () => AnalyticsView(),
+      binding: AnalyticsBinding(),
+    ),
+    GetPage(
+      name: Routes.dashboard,
+      page: () => DashboardView(),
+      binding: DashboardBinding(),
+    ),
+    GetPage(
+      name: Routes.leads,
+      page: () => LeadsView(),
+      binding: LeadsBinding(),
+    ),
+    GetPage(
+      name: Routes.leadDetails,
+      page: () => LeadDetailsView(),
+      binding: LeadDetailsBinding(),
+    ),
+    GetPage(
+      name: Routes.myProperty,
+      page: () => MyPropertyView(),
+      binding: MyPropertyBinding(),
+    ),
+    GetPage(
+      name: Routes.plans,
+      page: () => PlansView(),
+      binding: PlansBinding(),
+    ),
+    GetPage(
+      name: Routes.sellRentProperty,
+      page: () => SellRentPropertyView(),
+      binding: SellRentPropertyBinding(),
+    ),
+    GetPage(
+      name: Routes.editSellRentProperty,
+      page: () => EditSellRentPropertyView(),
+      binding: EditSellRentPropertyBinding(),
+    ),
+    GetPage(
+      name: Routes.sellerGuide,
+      page: () => SellerGuideView(),
+      binding: SellerGuideBinding(),
+    ),
+  ];
 }

@@ -20,10 +20,7 @@ class BuyerContact {
   final String contactMethod;
   final String phone;
 
-  BuyerContact({
-    required this.contactMethod,
-    required this.phone,
-  });
+  BuyerContact({required this.contactMethod, required this.phone});
 
   Map<String, dynamic> toJson() => {
     'contactMethod': contactMethod,

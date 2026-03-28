@@ -18,4 +18,5 @@ class PlansController extends GetxController {
 
 // Enums to make the code more readable and less error-prone
 enum BillingCycle { monthly, yearly }
+
 enum PlanType { basic, premium, enterprise }

@@ -1,4 +1,4 @@
-package com.propmize.prop_mize
+package com.aradhyatech.propmize
 
 import io.flutter.embedding.android.FlutterActivity
 

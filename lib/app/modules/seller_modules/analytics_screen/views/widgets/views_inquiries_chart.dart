@@ -10,11 +10,17 @@ class ViewsInquiriesChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Calculate total views and inquiries for the summary text
-    final totalViews = periodData.map((d) => d.views ?? 0).reduce((a, b) => a + b);
-    final totalInquiries = periodData.map((d) => d.inquiries ?? 0).reduce((a, b) => a + b);
+    final totalViews = periodData
+        .map((d) => d.views ?? 0)
+        .reduce((a, b) => a + b);
+    final totalInquiries = periodData
+        .map((d) => d.inquiries ?? 0)
+        .reduce((a, b) => a + b);
 
     // Determine the maximum Y-axis value for the chart with proper rounding
-    final maxValue = periodData.map((d) => d.views ?? 0).reduce((a, b) => a > b ? a : b);
+    final maxValue = periodData
+        .map((d) => d.views ?? 0)
+        .reduce((a, b) => a > b ? a : b);
     final maxY = _getNiceMaxValue(maxValue.toDouble());
 
     return Card(
@@ -25,11 +31,17 @@ class ViewsInquiriesChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Views & Inquiries", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            const Text(
+              "Views & Inquiries",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
             const SizedBox(height: 16),
             _buildSummaryRow("Total Views This Week", totalViews.toString()),
             const SizedBox(height: 4),
-            _buildSummaryRow("Total Inquiries This Week", totalInquiries.toString()),
+            _buildSummaryRow(
+              "Total Inquiries This Week",
+              totalInquiries.toString(),
+            ),
             const SizedBox(height: 24),
             SizedBox(
               height: 200,
@@ -119,7 +131,10 @@ class ViewsInquiriesChart extends StatelessWidget {
             return SideTitleWidget(
               space: 4,
               meta: meta,
-              child: Text(periodData[index].day ?? '', style: const TextStyle(fontSize: 12)),
+              child: Text(
+                periodData[index].day ?? '',
+                style: const TextStyle(fontSize: 12),
+              ),
             );
           }
           return const SizedBox();
@@ -189,9 +204,11 @@ class ViewsInquiriesChart extends StatelessWidget {
     return ((maxValue / 10).ceil() * 10).toDouble();
   }
 
-// And replace _getLeftTitleInterval with:
+  // And replace _getLeftTitleInterval with:
   double _getLeftTitleInterval() {
-    final maxValue = periodData.map((d) => d.views ?? 0).reduce((a, b) => a > b ? a : b);
+    final maxValue = periodData
+        .map((d) => d.views ?? 0)
+        .reduce((a, b) => a > b ? a : b);
     final maxY = _getNiceMaxValue(maxValue.toDouble());
 
     if (maxY <= 10) return 2;
@@ -199,7 +216,6 @@ class ViewsInquiriesChart extends StatelessWidget {
     return 10;
   }
 }
-
 
 /*
 import 'package:fl_chart/fl_chart.dart';

@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,8 @@ import 'package:prop_mize/app/core/themes/app_theme.dart';
 import 'package:prop_mize/app/routes/app_pages.dart';
 import 'package:prop_mize/app/routes/app_routes.dart';
 
+import 'firebase_options.dart';
+
 void main() async {
   await dotenv.load(fileName: ".env");
   await GetStorage.init();
@@ -14,6 +17,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await GetStorage.init();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
@@ -33,4 +40,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

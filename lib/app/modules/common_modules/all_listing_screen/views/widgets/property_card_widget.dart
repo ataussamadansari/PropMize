@@ -28,7 +28,9 @@ class PropertyCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final firstImage = property.images?.isNotEmpty == true ? property.images!.first : '';
+    final firstImage = property.images?.isNotEmpty == true
+        ? property.images!.first
+        : '';
     final likeService = Get.find<LikeService>();
     final userIdService = Get.find<CurrentUserIdServices>();
 
@@ -37,7 +39,9 @@ class PropertyCardWidget extends StatelessWidget {
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
-        onTap: onTap ?? () => controller.navigateToPropertyDetails(property.id ?? ''),
+        onTap:
+            onTap ??
+            () => controller.navigateToPropertyDetails(property.id ?? ''),
         borderRadius: BorderRadius.circular(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,9 +64,7 @@ class PropertyCardWidget extends StatelessWidget {
                       return Container(
                         height: 200,
                         color: Colors.grey.shade200,
-                        child: const Center(
-                          child: CircularProgressIndicator(),
-                        ),
+                        child: const Center(child: CircularProgressIndicator()),
                       );
                     },
                     errorBuilder: (context, error, stackTrace) {
@@ -84,7 +86,10 @@ class PropertyCardWidget extends StatelessWidget {
                     children: [
                       // Status
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: _getStatusColor(property.status ?? ''),
                           borderRadius: BorderRadius.circular(6),
@@ -104,7 +109,10 @@ class PropertyCardWidget extends StatelessWidget {
                       // Premium Badge
                       if (property.premium == true)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(8),
@@ -132,7 +140,9 @@ class PropertyCardWidget extends StatelessWidget {
                     return IconButton(
                       onPressed: () => likeService.toggleLike(property),
                       style: IconButton.styleFrom(
-                        backgroundColor: Colors.grey.withValues(alpha: 0.7), // FIX: withOpacity
+                        backgroundColor: Colors.grey.withValues(
+                          alpha: 0.7,
+                        ), // FIX: withOpacity
                         elevation: 2,
                       ),
                       icon: Icon(
@@ -149,7 +159,10 @@ class PropertyCardWidget extends StatelessWidget {
                     bottom: 8,
                     right: 8,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.orange,
                         borderRadius: BorderRadius.circular(8),
@@ -170,9 +183,14 @@ class PropertyCardWidget extends StatelessWidget {
                   bottom: 8,
                   left: 8,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.7), // FIX: withOpacity
+                      color: Colors.black.withValues(
+                        alpha: 0.7,
+                      ), // FIX: withOpacity
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -210,7 +228,11 @@ class PropertyCardWidget extends StatelessWidget {
                   // Location
                   Row(
                     children: [
-                      const Icon(Icons.location_on, size: 14, color: Colors.grey),
+                      const Icon(
+                        Icons.location_on,
+                        size: 14,
+                        color: Colors.grey,
+                      ),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
@@ -231,9 +253,18 @@ class PropertyCardWidget extends StatelessWidget {
                   // Property Features
                   Row(
                     children: [
-                      _buildFeatureItem('${property.bedrooms ?? 0} Beds', Icons.bed),
-                      _buildFeatureItem('${property.bathrooms ?? 0} Baths', Icons.bathtub),
-                      _buildFeatureItem('${property.balconies ?? 0} Balcony', Icons.balcony),
+                      _buildFeatureItem(
+                        '${property.bedrooms ?? 0} Beds',
+                        Icons.bed,
+                      ),
+                      _buildFeatureItem(
+                        '${property.bathrooms ?? 0} Baths',
+                        Icons.bathtub,
+                      ),
+                      _buildFeatureItem(
+                        '${property.balconies ?? 0} Balcony',
+                        Icons.balcony,
+                      ),
                       if (property.area != null)
                         _buildFeatureItem(
                           '${property.area!.value} ${property.area!.unit}',
@@ -248,14 +279,19 @@ class PropertyCardWidget extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.1), // FIX: withOpacity
+                          color: AppColors.primary.withValues(
+                            alpha: 0.1,
+                          ), // FIX: withOpacity
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           capitalize(property.propertyType ?? 'Unknown'),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 10,
                             color: AppColors.primary,
                             fontWeight: FontWeight.w500,
@@ -266,14 +302,19 @@ class PropertyCardWidget extends StatelessWidget {
                       const SizedBox(width: 4),
 
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.1), // FIX: withOpacity
+                          color: AppColors.primary.withValues(
+                            alpha: 0.1,
+                          ), // FIX: withOpacity
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           capitalize(property.listingType ?? 'Unknown'),
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 10,
                             color: AppColors.primary,
                             fontWeight: FontWeight.w500,
@@ -285,15 +326,17 @@ class PropertyCardWidget extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Icon(CupertinoIcons.calendar, size: 16),
-                            SizedBox(width: 4),
+                            const Icon(CupertinoIcons.calendar, size: 16),
+                            const SizedBox(width: 4),
                             Text(
-                              DateTimeHelper.formatDateMonth(property.createdAt!),
+                              DateTimeHelper.formatDateMonth(
+                                property.createdAt!,
+                              ),
                               style: context.textTheme.bodySmall,
                             ),
                             const SizedBox(width: 8),
-                            Icon(CupertinoIcons.eye, size: 16),
-                            SizedBox(width: 4),
+                            const Icon(CupertinoIcons.eye, size: 16),
+                            const SizedBox(width: 4),
                             Text(
                               '${property.views}',
                               style: context.textTheme.bodySmall,
@@ -309,8 +352,11 @@ class PropertyCardWidget extends StatelessWidget {
                   // Contact
                   Obx(() {
                     return userIdService.userId.value == null
-                        ? CardNotLogged()
-                        : ContactView(contact: property.contact!, property: property);
+                        ? const CardNotLogged()
+                        : ContactView(
+                            contact: property.contact!,
+                            property: property,
+                          );
                   }),
                 ],
               ),
@@ -327,10 +373,7 @@ class PropertyCardWidget extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: Colors.grey),
           const SizedBox(width: 4),
-          Text(
-            text,
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
-          ),
+          Text(text, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         ],
       ),
     );

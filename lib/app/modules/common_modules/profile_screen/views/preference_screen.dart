@@ -5,13 +5,12 @@ import 'package:prop_mize/app/global_widgets/profile/custom_notification_list_it
 import 'package:prop_mize/app/global_widgets/profile/custom_text_form_fields.dart';
 import '../controllers/profile_controller.dart';
 
-class PreferencesScreen extends GetView<ProfileController>
-{
-    const PreferencesScreen({super.key});
-    @override
-    Widget build(BuildContext context)
-    {
-      return Obx(() => ListView(
+class PreferencesScreen extends GetView<ProfileController> {
+  const PreferencesScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () => ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
           CustomContainer(
@@ -55,65 +54,67 @@ class PreferencesScreen extends GetView<ProfileController>
 
           const SizedBox(height: 12),
 
-          CustomContainer(child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Property Preferences',
-                style: context.textTheme.headlineSmall,
-              ),
-              Text(
-                'Set your property search preferences',
-                style: context.textTheme.bodySmall,
-              ),
+          CustomContainer(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Property Preferences',
+                  style: context.textTheme.headlineSmall,
+                ),
+                Text(
+                  'Set your property search preferences',
+                  style: context.textTheme.bodySmall,
+                ),
 
-              CustomTextFormFields(
-                label: "Preferred Property Types",
-                hint: "apartment, house, villa...",
-                obscureText: false,
-                enabled: controller.isEnable.value,
-                controller: controller.propertyTypesController,
-              ),
+                CustomTextFormFields(
+                  label: "Preferred Property Types",
+                  hint: "apartment, house, villa...",
+                  obscureText: false,
+                  enabled: controller.isEnable.value,
+                  controller: controller.propertyTypesController,
+                ),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: CustomTextFormFields(
-                      label: "Min Price",
-                      hint: "0",
-                      obscureText: false,
-                      enabled: controller.isEnable.value,
-                      controller: controller.priceMinController,
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomTextFormFields(
+                        label: "Min Price",
+                        hint: "0",
+                        obscureText: false,
+                        enabled: controller.isEnable.value,
+                        controller: controller.priceMinController,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: CustomTextFormFields(
-                      label: "Max Price",
-                      hint: "10000",
-                      obscureText: false,
-                      enabled: controller.isEnable.value,
-                      controller: controller.priceMaxController,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: CustomTextFormFields(
+                        label: "Max Price",
+                        hint: "10000",
+                        obscureText: false,
+                        enabled: controller.isEnable.value,
+                        controller: controller.priceMaxController,
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
 
-              CustomTextFormFields(
-                label: "Preferred Locations",
-                hint: "City1, City2, City3...",
-                obscureText: false,
-                enabled: controller.isEnable.value,
-                controller: controller.locationsController,
-              ),
+                CustomTextFormFields(
+                  label: "Preferred Locations",
+                  hint: "City1, City2, City3...",
+                  obscureText: false,
+                  enabled: controller.isEnable.value,
+                  controller: controller.locationsController,
+                ),
 
-
-              /* CustomTextFormFields(label: "Preferred Property Types", hint: "apartment, house, villa...", obscureText: false, enabled: controller.isEnable.value),
+                /* CustomTextFormFields(label: "Preferred Property Types", hint: "apartment, house, villa...", obscureText: false, enabled: controller.isEnable.value),
               CustomTextFormFields(label: "Price Range", hint: "0-100000", obscureText: false, enabled: controller.isEnable.value),
               CustomTextFormFields(label: "Preferred Locations", hint: "City1, City2, City3...", obscureText: false, enabled: controller.isEnable.value),*/
-            ],
-          ))
+              ],
+            ),
+          ),
         ],
-      ));
-    }
+      ),
+    );
+  }
 }

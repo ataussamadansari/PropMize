@@ -1,9 +1,7 @@
 import 'data.dart';
 
 class PropertyByIdModel {
-  PropertyByIdModel({
-      this.success, 
-      this.data,});
+  PropertyByIdModel({this.success, this.data});
 
   PropertyByIdModel.fromJson(dynamic json) {
     success = json['success'];
@@ -21,14 +19,3 @@ class PropertyByIdModel {
     return map;
   }
 }
-
-
-
-
-
-
-
-
-
-
-

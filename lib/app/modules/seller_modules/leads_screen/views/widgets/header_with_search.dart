@@ -7,12 +7,7 @@ class HeaderWithSearch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-
-        Text(
-          'Seller Leads',
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-
+        Text('Seller Leads', style: Theme.of(context).textTheme.headlineMedium),
       ],
     );
   }

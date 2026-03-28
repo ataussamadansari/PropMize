@@ -1,8 +1,5 @@
 class NotificationModel {
-  NotificationModel({
-      this.success, 
-      this.data, 
-      this.pagination,});
+  NotificationModel({this.success, this.data, this.pagination});
 
   NotificationModel.fromJson(dynamic json) {
     success = json['success'];
@@ -12,7 +9,9 @@ class NotificationModel {
         data?.add(Data.fromJson(v));
       });
     }
-    pagination = json['pagination'] != null ? Pagination.fromJson(json['pagination']) : null;
+    pagination = json['pagination'] != null
+        ? Pagination.fromJson(json['pagination'])
+        : null;
   }
   bool? success;
   List<Data>? data;
@@ -29,15 +28,10 @@ class NotificationModel {
     }
     return map;
   }
-
 }
 
 class Pagination {
-  Pagination({
-      this.page, 
-      this.limit, 
-      this.total, 
-      this.pages,});
+  Pagination({this.page, this.limit, this.total, this.pages});
 
   Pagination.fromJson(dynamic json) {
     page = json['page'];
@@ -58,22 +52,22 @@ class Pagination {
     map['pages'] = pages;
     return map;
   }
-
 }
 
 class Data {
   Data({
-      this.id, 
-      this.userId, 
-      this.title, 
-      this.message, 
-      this.type, 
-      this.read, 
-      this.actionUrl, 
-      this.metadata, 
-      this.createdAt, 
-      this.updatedAt, 
-      this.v,});
+    this.id,
+    this.userId,
+    this.title,
+    this.message,
+    this.type,
+    this.read,
+    this.actionUrl,
+    this.metadata,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
 
   Data.fromJson(dynamic json) {
     id = json['_id'];
@@ -83,7 +77,9 @@ class Data {
     type = json['type'];
     read = json['read'];
     actionUrl = json['actionUrl'];
-    metadata = json['metadata'] != null ? Metadata.fromJson(json['metadata']) : null;
+    metadata = json['metadata'] != null
+        ? Metadata.fromJson(json['metadata'])
+        : null;
     createdAt = json['createdAt'];
     updatedAt = json['updatedAt'];
     v = json['__v'];
@@ -117,14 +113,10 @@ class Data {
     map['__v'] = v;
     return map;
   }
-
 }
 
 class Metadata {
-  Metadata({
-      this.propertyId,
-      this.propertyTitle,
-  });
+  Metadata({this.propertyId, this.propertyTitle});
 
   Metadata.fromJson(dynamic json) {
     propertyId = json['propertyId'];
@@ -139,5 +131,4 @@ class Metadata {
     map['propertyTitle'] = propertyTitle;
     return map;
   }
-
 }

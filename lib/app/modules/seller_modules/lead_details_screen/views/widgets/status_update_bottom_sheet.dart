@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class StatusUpdateBottomSheet extends StatefulWidget {
   final String currentStatus;
@@ -12,7 +11,8 @@ class StatusUpdateBottomSheet extends StatefulWidget {
   });
 
   @override
-  State<StatusUpdateBottomSheet> createState() => _StatusUpdateBottomSheetState();
+  State<StatusUpdateBottomSheet> createState() =>
+      _StatusUpdateBottomSheetState();
 }
 
 class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
@@ -22,8 +22,16 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
   final List<Map<String, dynamic>> statusOptions = [
     {'display': 'New', 'icon': Icons.fiber_new, 'color': Colors.blue},
     {'display': 'Contacted', 'icon': Icons.phone, 'color': Colors.orange},
-    {'display': 'Interested', 'icon': Icons.thumb_up, 'color': Colors.greenAccent},
-    {'display': 'Not Interested', 'icon': Icons.thumb_down, 'color': Colors.amber},
+    {
+      'display': 'Interested',
+      'icon': Icons.thumb_up,
+      'color': Colors.greenAccent,
+    },
+    {
+      'display': 'Not Interested',
+      'icon': Icons.thumb_down,
+      'color': Colors.amber,
+    },
     {'display': 'Converted', 'icon': Icons.check_circle, 'color': Colors.green},
     {'display': 'Lost', 'icon': Icons.error, 'color': Colors.red},
     {'display': 'Rejected', 'icon': Icons.cancel, 'color': Colors.deepOrange},
@@ -40,7 +48,7 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
   /// Convert backend status (lowercase) to display status
   String _convertToDisplayStatus(String backendStatus) {
     final status = backendStatus.toLowerCase();
-    return switch(status) {
+    return switch (status) {
       'new' => 'New',
       'contacted' => 'Contacted',
       'interested' => 'Interested',
@@ -55,7 +63,12 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(bottom: 32.0, left: 16.0, right: 16.0, top: 16.0),
+      padding: const EdgeInsets.only(
+        bottom: 32.0,
+        left: 16.0,
+        right: 16.0,
+        top: 16.0,
+      ),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(16.0),
@@ -72,10 +85,7 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
             children: [
               const Text(
                 "Update Lead Status",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               IconButton(
                 onPressed: () => Navigator.pop(context),
@@ -88,19 +98,18 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
           // Current Status
           Text(
             "Current Status: ${_convertToDisplayStatus(widget.currentStatus)}",
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
           ),
           const SizedBox(height: 20),
 
           // Status Options
-          ...statusOptions.map((status) => _buildStatusOption(
-            status['display'] as String,
-            status['icon'] as IconData,
-            status['color'] as Color,
-          )),
+          ...statusOptions.map(
+            (status) => _buildStatusOption(
+              status['display'] as String,
+              status['icon'] as IconData,
+              status['color'] as Color,
+            ),
+          ),
 
           const SizedBox(height: 24),
 
@@ -143,9 +152,7 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
           color: isSelected ? color : null,
         ),
       ),
-      trailing: isSelected
-          ? Icon(Icons.check_circle, color: color)
-          : null,
+      trailing: isSelected ? Icon(Icons.check_circle, color: color) : null,
       tileColor: isSelected ? color.withOpacity(0.1) : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8.0),
@@ -164,7 +171,7 @@ class _StatusUpdateBottomSheetState extends State<StatusUpdateBottomSheet> {
   }
 
   Color _getStatusColor(String status) {
-    return switch(status) {
+    return switch (status) {
       'New' => Colors.blue,
       'Contacted' => Colors.orange,
       'Interested' => Colors.greenAccent,

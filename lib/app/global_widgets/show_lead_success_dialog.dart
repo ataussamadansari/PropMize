@@ -38,10 +38,7 @@ void showLeadSuccessDialog({
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Get.back(),
-          child: Text("OK"),
-        ),
+        TextButton(onPressed: () => Get.back(), child: Text("OK")),
         ElevatedButton(
           onPressed: () {
             Get.back();
@@ -70,10 +67,7 @@ Widget _buildInfoRow(String label, String value) {
         ),
         SizedBox(width: 8),
         Expanded(
-          child: Text(
-            value,
-            style: TextStyle(color: Colors.grey[800]),
-          ),
+          child: Text(value, style: TextStyle(color: Colors.grey[800])),
         ),
       ],
     ),

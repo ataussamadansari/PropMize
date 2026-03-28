@@ -21,7 +21,8 @@ class FinancialTips extends StatelessWidget {
           ),
           _BuildFinancialTip(
             title: 'Additional Costs',
-            description: 'Stamp duty, registration, lawyer fees consider karein',
+            description:
+                'Stamp duty, registration, lawyer fees consider karein',
           ),
           _BuildFinancialTip(
             title: 'Loan Eligibility',
@@ -41,10 +42,7 @@ class _BuildFinancialTip extends StatelessWidget {
   final String title;
   final String description;
 
-  const _BuildFinancialTip({
-    required this.title,
-    required this.description,
-  });
+  const _BuildFinancialTip({required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +51,11 @@ class _BuildFinancialTip extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.arrow_forward_ios_rounded, size: 16, color: Colors.blue.shade600),
+          Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 16,
+            color: Colors.blue.shade600,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -69,10 +71,7 @@ class _BuildFinancialTip extends StatelessWidget {
                 ),
                 Text(
                   description,
-                  style: TextStyle(
-                    color: Colors.grey.shade700,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
                 ),
               ],
             ),

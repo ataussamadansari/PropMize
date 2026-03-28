@@ -22,7 +22,10 @@ class PerformanceByDay extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Performance by Day", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            const Text(
+              "Performance by Day",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
             const SizedBox(height: 16),
             ...periodData.map((data) => _buildPerformanceRow(data, maxViews)),
           ],
@@ -36,7 +39,13 @@ class PerformanceByDay extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6.0),
       child: Row(
         children: [
-          SizedBox(width: 35, child: Text(data.day ?? '', style: TextStyle(fontSize: 13, color: Colors.grey[700]))),
+          SizedBox(
+            width: 35,
+            child: Text(
+              data.day ?? '',
+              style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+            ),
+          ),
           Expanded(
             child: LinearProgressIndicator(
               value: (data.views ?? 0) / maxViews,
@@ -45,7 +54,14 @@ class PerformanceByDay extends StatelessWidget {
               borderRadius: BorderRadius.circular(4),
             ),
           ),
-          SizedBox(width: 50, child: Text("${data.views ?? 0} views", textAlign: TextAlign.end, style: TextStyle(fontSize: 13, color: Colors.grey[700]))),
+          SizedBox(
+            width: 50,
+            child: Text(
+              "${data.views ?? 0} views",
+              textAlign: TextAlign.end,
+              style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+            ),
+          ),
         ],
       ),
     );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class QuickReplyItem extends StatelessWidget {
-
   const QuickReplyItem({super.key});
 
   @override

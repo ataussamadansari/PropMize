@@ -10,17 +10,11 @@ class GuideHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.only(left: 16, right: 16, top: 85, bottom: 16),
-      decoration: BoxDecoration(
-        gradient: AppColors.primaryGradient,
-      ),
+      decoration: BoxDecoration(gradient: AppColors.primaryGradient),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.home_work_rounded,
-            size: 40,
-            color: Colors.white,
-          ),
+          Icon(Icons.home_work_rounded, size: 40, color: Colors.white),
           const SizedBox(height: 12),
           Text(
             'Smart Property Investment',
@@ -32,9 +26,7 @@ class GuideHeader extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Apni dream property ko safely aur confidently kharidein',
-            style: Get.textTheme.bodyMedium?.copyWith(
-              color: Colors.white70,
-            ),
+            style: Get.textTheme.bodyMedium?.copyWith(color: Colors.white70),
           ),
         ],
       ),

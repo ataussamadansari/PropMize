@@ -1,6 +1,4 @@
-
-class Features
-{
+class Features {
   Features({
     this.facing,
     this.flooringType,
@@ -14,10 +12,10 @@ class Features
     this.swimmingPool,
     this.gym,
     this.lift,
-    this.security});
+    this.security,
+  });
 
-  Features.fromJson(dynamic json)
-  {
+  Features.fromJson(dynamic json) {
     facing = json['facing'];
     flooringType = json['flooringType'];
     waterSupply = json['waterSupply'];
@@ -46,8 +44,7 @@ class Features
   bool? lift;
   bool? security;
 
-  Map<String, dynamic> toJson()
-  {
+  Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['facing'] = facing;
     map['flooringType'] = flooringType;
@@ -64,5 +61,4 @@ class Features
     map['security'] = security;
     return map;
   }
-
 }

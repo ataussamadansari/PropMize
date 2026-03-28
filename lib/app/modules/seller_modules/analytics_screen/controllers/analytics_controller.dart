@@ -14,7 +14,12 @@ class AnalyticsController extends GetxController {
   // --- Data ---
   final Rxn<Data> analyticsData = Rxn<Data>();
   final RxString selectedPeriod = 'Last 30 days'.obs;
-  final RxList<String> periodOptions = <String>['Last 7 days', 'Last 30 days', 'Last 90 days', 'Last year'].obs;
+  final RxList<String> periodOptions = <String>[
+    'Last 7 days',
+    'Last 30 days',
+    'Last 90 days',
+    'Last year',
+  ].obs;
 
   @override
   void onInit() {
@@ -29,7 +34,9 @@ class AnalyticsController extends GetxController {
       hasError.value = false;
 
       String periodCode = _getPeriodCode(selectedPeriod.value);
-      final response = await _propertiesRepo.analyticsProperty(period: periodCode);
+      final response = await _propertiesRepo.analyticsProperty(
+        period: periodCode,
+      );
 
       if (response.success && response.data != null) {
         analyticsData.value = response.data!.data;

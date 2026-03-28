@@ -1,8 +1,5 @@
-
 class Area {
-  Area({
-    this.value,
-    this.unit,});
+  Area({this.value, this.unit});
 
   Area.fromJson(dynamic json) {
     value = json['value'];
@@ -17,5 +14,4 @@ class Area {
     map['unit'] = unit;
     return map;
   }
-
 }

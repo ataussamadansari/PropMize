@@ -2,8 +2,7 @@ import 'package:get/get.dart';
 
 import 'storage_services.dart';
 
-class CurrentUserIdServices extends GetxService
-{
+class CurrentUserIdServices extends GetxService {
   // String? get currentUserId => StorageServices.to.read("userId");
   final RxnString userId = RxnString();
 

@@ -1,7 +1,5 @@
 class StatusMessageModel {
-  StatusMessageModel({
-      this.success, 
-      this.message,});
+  StatusMessageModel({this.success, this.message});
 
   StatusMessageModel.fromJson(dynamic json) {
     success = json['success'];
@@ -16,5 +14,4 @@ class StatusMessageModel {
     map['message'] = message;
     return map;
   }
-
 }

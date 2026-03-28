@@ -30,7 +30,7 @@ class ChoiceClientSellerBtn extends StatelessWidget {
               color: Colors.black26,
               blurRadius: 8,
               offset: Offset(2, 5),
-            )
+            ),
           ],
         ),
         child: Padding(
@@ -38,12 +38,12 @@ class ChoiceClientSellerBtn extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                  padding: EdgeInsets.all(8.0),
-                  decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(10)
-                  ),
-                  child: Icon(leadingIcon, color: AppColors.primary)
+                padding: EdgeInsets.all(8.0),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(leadingIcon, color: AppColors.primary),
               ),
               const SizedBox(width: 12),
               Expanded(

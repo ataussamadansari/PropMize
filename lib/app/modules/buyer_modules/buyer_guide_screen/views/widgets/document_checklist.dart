@@ -14,7 +14,7 @@ class DocumentChecklist extends StatelessWidget {
       'Sale Agreement',
       'No Objection Certificates',
       'Identity Proof (Aadhar, PAN)',
-      'Latest Bank Statements'
+      'Latest Bank Statements',
     ];
 
     return Container(
@@ -26,9 +26,7 @@ class DocumentChecklist extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ...documents.map((doc) => _BuildDocumentItem(doc)),
-        ],
+        children: [...documents.map((doc) => _BuildDocumentItem(doc))],
       ),
     );
   }
@@ -50,10 +48,7 @@ class _BuildDocumentItem extends StatelessWidget {
           Expanded(
             child: Text(
               document,
-              style: TextStyle(
-                color: Colors.grey.shade700,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Colors.grey.shade700, fontSize: 14),
             ),
           ),
         ],

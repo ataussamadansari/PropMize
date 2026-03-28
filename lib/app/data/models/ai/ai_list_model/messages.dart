@@ -20,7 +20,9 @@ class Messages {
         properties?.add(Properties.fromJson(v));
       });
     }
-    suggestions = json['suggestions'] != null ? json['suggestions'].cast<String>() : [];
+    suggestions = json['suggestions'] != null
+        ? json['suggestions'].cast<String>()
+        : [];
     id = json['_id'];
   }
   String? role;

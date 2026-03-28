@@ -5,60 +5,55 @@ import 'package:prop_mize/app/core/themes/app_colors.dart';
 import '../../../../data/services/auth/google_auth_service.dart';
 import '../controllers/auth_controller.dart';
 
-class AuthBottomSheet extends GetView<AuthController>
-{
-    const AuthBottomSheet({super.key});
+class AuthBottomSheet extends GetView<AuthController> {
+  const AuthBottomSheet({super.key});
 
-    @override
-    Widget build(BuildContext context)
-    {
-        return Obx(() {
-                Color borderColor;
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      Color borderColor;
 
-                switch (controller.phoneValidationState.value)
-                {
-                    case "empty":
-                        borderColor = AppColors.primary;
-                        break;
-                    case "valid":
-                        borderColor = Colors.green;
-                        break;
-                    case "typing":
-                        borderColor = Colors.yellow;
-                        break;
-                    default:
-                    borderColor = Colors.red;
-                }
+      switch (controller.phoneValidationState.value) {
+        case "empty":
+          borderColor = AppColors.primary;
+          break;
+        case "valid":
+          borderColor = Colors.green;
+          break;
+        case "typing":
+          borderColor = Colors.yellow;
+          break;
+        default:
+          borderColor = Colors.red;
+      }
 
-                return AnimatedContainer(
-                    duration: const Duration(milliseconds: 500),
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                        color: context.theme.cardColor,
-                        borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(20.0))
-                    ),
-                    child: SingleChildScrollView(
-                        child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                                const Text(
-                                    "Welcome!",
-                                    style: TextStyle(
-                                        fontSize: 28,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.primary
-                                    )
-                                ),
-                                const SizedBox(height: 12),
-                                const Text(
-                                    "Sign in with your Google account to continue.",
-                                    style: TextStyle(
-                                        fontSize: 16, color: AppColors.textSecondary),
-                                    textAlign: TextAlign.center
-                                ),
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 500),
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: context.theme.cardColor,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20.0)),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "Welcome!",
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                "Sign in with your Google account to continue.",
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+                textAlign: TextAlign.center,
+              ),
 
-                                /*const SizedBox(height: 24),
+              /*const SizedBox(height: 24),
 
                                 // Phone Number Field
                                 TextFormField(
@@ -189,74 +184,74 @@ class AuthBottomSheet extends GetView<AuthController>
                                     )
                                 ),*/
 
-                                // Google Sign-In Button in AuthBottomSheet
-                                const SizedBox(height: 16),
+              // Google Sign-In Button in AuthBottomSheet
+              const SizedBox(height: 16),
 
-                                // Google Sign-In Button
-                                Obx(()
-                                    {
-                                        final googleService = Get.find<GoogleAuthService>();
-                                        final authController = Get.find<AuthController>();
+              // Google Sign-In Button
+              Obx(() {
+                final googleService = Get.find<GoogleAuthService>();
+                final authController = Get.find<AuthController>();
 
-                                        return InkWell(
-                                            onTap: ()
-                                            {
-                                                if (authController.isLoading.value || googleService.isLoading.value) return;
-                                                authController.googleLogin();
-                                            },
-                                            child: Container(
-                                                padding: const EdgeInsets.all(12.0),
-                                                decoration: BoxDecoration(
-                                                    color: context.theme.cardColor,
-                                                    borderRadius: BorderRadius.circular(12),
-                                                    border: Border.all(color: Colors.grey.shade300),
-                                                    boxShadow: [
-                                                        BoxShadow(
-                                                            color: Colors.black12,
-                                                            blurRadius: 4,
-                                                            offset: const Offset(0, 2)
-                                                        )
-                                                    ]
-                                                ),
-                                                child: Row(
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    children: [
-                                                        if (googleService.isLoading.value || authController.isLoading.value)
-                                                        SizedBox(
-                                                            height: 20,
-                                                            width: 20,
-                                                            child: CircularProgressIndicator(
-                                                                strokeWidth: 2,
-                                                                color: AppColors.primary
-                                                            )
-                                                        )
-                                                        else
-                                                        SvgPicture.asset(
-                                                            'assets/icons/google.svg',
-                                                            width: 24,
-                                                            height: 24
-                                                        ),
-                                                        const SizedBox(width: 12),
-                                                        Text(
-                                                            googleService.isLoading.value || authController.isLoading.value
-                                                                ? 'Signing in...'
-                                                                : 'Sign in with Google',
-                                                            style: context.textTheme.bodyLarge?.copyWith(
-                                                                fontWeight: FontWeight.w500
-                                                            )
-                                                        )
-                                                    ]
-                                                )
-                                            )
-                                        );
-                                    }
-                                ),
-                              const SizedBox(height: 16),
-                            ]
-                        )
-                    )
+                return InkWell(
+                  onTap: () {
+                    if (authController.isLoading.value ||
+                        googleService.isLoading.value)
+                      return;
+                    authController.googleLogin();
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(12.0),
+                    decoration: BoxDecoration(
+                      color: context.theme.cardColor,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.grey.shade300),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (googleService.isLoading.value ||
+                            authController.isLoading.value)
+                          SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.primary,
+                            ),
+                          )
+                        else
+                          SvgPicture.asset(
+                            'assets/icons/google.svg',
+                            width: 24,
+                            height: 24,
+                          ),
+                        const SizedBox(width: 12),
+                        Text(
+                          googleService.isLoading.value ||
+                                  authController.isLoading.value
+                              ? 'Signing in...'
+                              : 'Sign in with Google',
+                          style: context.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 );
-            }
-        );
-    }
+              }),
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+      );
+    });
+  }
 }

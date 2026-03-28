@@ -26,7 +26,12 @@ class CustomDropdownField<T> extends StatelessWidget {
             text: labelText,
             style: const TextStyle(fontWeight: FontWeight.w500),
             children: isRequired
-                ? [const TextSpan(text: ' *', style: TextStyle(color: Colors.red))]
+                ? [
+                    const TextSpan(
+                      text: ' *',
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ]
                 : [],
           ),
         ),
@@ -49,7 +54,10 @@ class CustomDropdownField<T> extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(color: Colors.grey.shade300),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 10,
+            ),
           ),
         ),
       ],

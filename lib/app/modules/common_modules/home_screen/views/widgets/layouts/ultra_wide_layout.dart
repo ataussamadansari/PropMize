@@ -5,10 +5,6 @@ class UltraWideLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text('Ultra Wide Layout')
-      ],
-    );
+    return Column(children: [Text('Ultra Wide Layout')]);
   }
 }

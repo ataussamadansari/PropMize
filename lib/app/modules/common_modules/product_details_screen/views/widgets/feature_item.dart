@@ -34,17 +34,12 @@ class FeatureItem extends StatelessWidget {
       "Swimming Pool": features.swimmingPool != null
           ? (features.swimmingPool! ? "Yes" : "No")
           : null,
-      "Gym": features.gym != null
-          ? (features.gym! ? "Yes" : "No")
-          : null,
-      "Lift": features.lift != null
-          ? (features.lift! ? "Yes" : "No")
-          : null,
+      "Gym": features.gym != null ? (features.gym! ? "Yes" : "No") : null,
+      "Lift": features.lift != null ? (features.lift! ? "Yes" : "No") : null,
       "Security": features.security != null
           ? (features.security! ? "Yes" : "No")
           : null,
     };
-
 
     // Filter only non-null and non-empty entries
     final filtered = featureMap.entries
@@ -69,16 +64,11 @@ class FeatureItem extends StatelessWidget {
           return SizedBox(
             width: (MediaQuery.of(context).size.width / 2) - 35,
             // 2 columns bana dega (padding & spacing adjust kar lena)
-            child: FeatureSubItem(
-              title: e.key,
-              value: e.value.toString(),
-            ),
+            child: FeatureSubItem(title: e.key, value: e.value.toString()),
           );
         }).toList(),
       ),
     );
-
-
 
     /*return Container(
       padding: const EdgeInsets.all(12.0),
@@ -122,16 +112,14 @@ class FeatureSubItem extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              title ?? "",
-              style: context.textTheme.bodyMedium,
-            ),
+            child: Text(title ?? "", style: context.textTheme.bodyMedium),
           ),
           const SizedBox(width: 8),
           Text(
             value ?? "",
-            style: context.textTheme.bodyMedium
-                ?.copyWith(fontWeight: FontWeight.bold),
+            style: context.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),

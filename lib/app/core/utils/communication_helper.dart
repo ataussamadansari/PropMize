@@ -19,7 +19,10 @@ class CommunicationHelper {
   }
 
   /// 💬 Open WhatsApp or WhatsApp Business with choice if both exist
-  static Future<void> openWhatsApp(String? phoneNumber, {String message = ""}) async {
+  static Future<void> openWhatsApp(
+    String? phoneNumber, {
+    String message = "",
+  }) async {
     if (phoneNumber == null || phoneNumber.isEmpty) {
       Get.snackbar("Error", "Phone number not available");
       return;
@@ -34,19 +37,27 @@ class CommunicationHelper {
 
     debugPrint('📱 Checking WhatsApp availability for: $cleanNumber');
 
-    bool hasWhatsApp = await canLaunchUrl(Uri.parse("whatsapp://send?phone=$cleanNumber"));
-    bool hasBusiness = await canLaunchUrl(Uri.parse("whatsapp-business://send?phone=$cleanNumber"));
+    bool hasWhatsApp = await canLaunchUrl(
+      Uri.parse("whatsapp://send?phone=$cleanNumber"),
+    );
+    bool hasBusiness = await canLaunchUrl(
+      Uri.parse("whatsapp-business://send?phone=$cleanNumber"),
+    );
 
-    debugPrint("✅ WhatsApp installed: $hasWhatsApp | Business installed: $hasBusiness");
+    debugPrint(
+      "✅ WhatsApp installed: $hasWhatsApp | Business installed: $hasBusiness",
+    );
 
     if (hasWhatsApp && hasBusiness) {
       _showAppChoiceDialog(cleanNumber, message);
     } else if (hasBusiness) {
       await _launchWhatsAppApp(
-          "whatsapp-business://send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}");
+        "whatsapp-business://send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}",
+      );
     } else if (hasWhatsApp) {
       await _launchWhatsAppApp(
-          "whatsapp://send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}");
+        "whatsapp://send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}",
+      );
     } else {
       await _tryWhatsAppLaunch(cleanNumber, message);
     }
@@ -71,7 +82,10 @@ class CommunicationHelper {
   }
 
   /// 🪟 Bottom sheet to choose app
-  static Future<void> _showAppChoiceDialog(String number, String message) async {
+  static Future<void> _showAppChoiceDialog(
+    String number,
+    String message,
+  ) async {
     Get.bottomSheet(
       Container(
         padding: const EdgeInsets.all(16),
@@ -94,7 +108,8 @@ class CommunicationHelper {
               onTap: () {
                 Get.back();
                 _launchWhatsAppApp(
-                    "whatsapp://send?phone=$number&text=${Uri.encodeComponent(message)}");
+                  "whatsapp://send?phone=$number&text=${Uri.encodeComponent(message)}",
+                );
               },
             ),
             ListTile(
@@ -103,7 +118,8 @@ class CommunicationHelper {
               onTap: () {
                 Get.back();
                 _launchWhatsAppApp(
-                    "whatsapp-business://send?phone=$number&text=${Uri.encodeComponent(message)}");
+                  "whatsapp-business://send?phone=$number&text=${Uri.encodeComponent(message)}",
+                );
               },
             ),
           ],
@@ -123,19 +139,25 @@ class CommunicationHelper {
   }
 
   /// 🔄 Try all fallback formats (API / Web / etc.)
-  static Future<void> _tryWhatsAppLaunch(String cleanNumber, String message) async {
+  static Future<void> _tryWhatsAppLaunch(
+    String cleanNumber,
+    String message,
+  ) async {
     final List<Map<String, String>> urlFormats = [
       {
         'name': 'WhatsApp Direct',
-        'url': 'https://wa.me/$cleanNumber?text=${Uri.encodeComponent(message)}'
+        'url':
+            'https://wa.me/$cleanNumber?text=${Uri.encodeComponent(message)}',
       },
       {
         'name': 'WhatsApp API',
-        'url': 'https://api.whatsapp.com/send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}'
+        'url':
+            'https://api.whatsapp.com/send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}',
       },
       {
         'name': 'WhatsApp Web',
-        'url': 'https://web.whatsapp.com/send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}'
+        'url':
+            'https://web.whatsapp.com/send?phone=$cleanNumber&text=${Uri.encodeComponent(message)}',
       },
     ];
 
@@ -172,13 +194,13 @@ class CommunicationHelper {
   /// 🏪 Open Play Store for WhatsApp
   static Future<void> _openAppStore() async {
     final Uri playStoreUri = Uri.parse(
-        "https://play.google.com/store/search?q=whatsapp&c=apps");
+      "https://play.google.com/store/search?q=whatsapp&c=apps",
+    );
     if (await canLaunchUrl(playStoreUri)) {
       await launchUrl(playStoreUri, mode: LaunchMode.externalApplication);
     }
   }
 }
-
 
 /*
 import 'package:flutter/material.dart';

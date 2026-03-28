@@ -14,39 +14,40 @@ class EditSellRentPropertyView extends GetView<EditSellRentPropertyController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-          appBar: AppBar(
-            leading: IconButton(onPressed: () async{
-              final reset = await controller.resetForm();
-              Get.back(result: reset);
-            }, icon: Icon(Icons.arrow_back)),
-            title:Text(
-                'Edit Property'
+      appBar: AppBar(
+        leading: IconButton(
+          onPressed: () async {
+            final reset = await controller.resetForm();
+            Get.back(result: reset);
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
+        title: Text('Edit Property'),
+      ),
+      body: Column(
+        children: [
+          _buildStepper(),
+          Expanded(
+            child: PageView(
+              controller: controller.pageController,
+              physics: const NeverScrollableScrollPhysics(), // Disable swipe
+              children: const [
+                StepBasicDetails(),
+                StepLocationFeatures(), // Create this widget
+                StepMediaPricing(), // Create this widget
+                StepReviewSubmit(), // Create this widget
+              ],
             ),
           ),
-          body: Column(
-            children: [
-              _buildStepper(),
-              Expanded(
-                child: PageView(
-                  controller: controller.pageController,
-                  physics: const NeverScrollableScrollPhysics(), // Disable swipe
-                  children: const [
-                    StepBasicDetails(),
-                    StepLocationFeatures(), // Create this widget
-                    StepMediaPricing(),   // Create this widget
-                    StepReviewSubmit(),   // Create this widget
-                  ],
-                ),
-              ),
-            ],
-          ),
-          bottomNavigationBar: _buildNavigationButtons(),
-        );
+        ],
+      ),
+      bottomNavigationBar: _buildNavigationButtons(),
+    );
   }
 
   Widget _buildStepper() {
     return Obx(
-          () => Padding(
+      () => Padding(
         padding: const EdgeInsets.all(16.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -68,7 +69,11 @@ class EditSellRentPropertyView extends GetView<EditSellRentPropertyController> {
     final bool isActive = controller.currentStep.value >= index;
     final bool isCurrent = controller.currentStep.value == index;
     // final color = isActive ? Get.theme.primaryColor : Colors.grey;
-    final color = isActive ? isCurrent ? Get.theme.primaryColor : Colors.green : Colors.grey;
+    final color = isActive
+        ? isCurrent
+              ? Get.theme.primaryColor
+              : Colors.green
+        : Colors.grey;
 
     return GestureDetector(
       onTap: () => controller.onStepTapped(index),
@@ -80,55 +85,62 @@ class EditSellRentPropertyView extends GetView<EditSellRentPropertyController> {
             child: Icon(icon, color: Colors.white, size: isCurrent ? 20 : 18),
           ),
           const SizedBox(height: 4),
-          Text(label, style: TextStyle(color: color, fontSize: 10, fontWeight: isActive ? FontWeight.bold : FontWeight.normal)),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 10,
+              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget _stepperLine() {
-    return Expanded(
-      child: Container(
-        height: 2,
-        color: Colors.grey.shade300,
-      ),
-    );
+    return Expanded(child: Container(height: 2, color: Colors.grey.shade300));
   }
 
   // Update navigation buttons to show "Update" instead of "Submit"
   Widget _buildNavigationButtons() {
-    return Obx(() => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          if (controller.currentStep.value > 0)
-            OutlinedButton.icon(
-              onPressed: controller.previousStep,
-              style: OutlinedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-              ),
-              icon: const Icon(Icons.skip_previous),
-              label: const Text('Back'),
-            )
-          else
-            const SizedBox(),
+    return Obx(
+      () => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            if (controller.currentStep.value > 0)
+              OutlinedButton.icon(
+                onPressed: controller.previousStep,
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                ),
+                icon: const Icon(Icons.skip_previous),
+                label: const Text('Back'),
+              )
+            else
+              const SizedBox(),
 
-          Obx(() => controller.isLoading.value
-              ? const CircularProgressIndicator()
-              : ElevatedButton.icon(
-            onPressed: controller.nextStep,
-            iconAlignment: IconAlignment.end,
-            icon: Icon(controller.currentStep.value == 3
-                ? Icons.check
-                : Icons.skip_next
+            Obx(
+              () => controller.isLoading.value
+                  ? const CircularProgressIndicator()
+                  : ElevatedButton.icon(
+                      onPressed: controller.nextStep,
+                      iconAlignment: IconAlignment.end,
+                      icon: Icon(
+                        controller.currentStep.value == 3
+                            ? Icons.check
+                            : Icons.skip_next,
+                      ),
+                      label: Text(
+                        controller.currentStep.value == 3 ? 'Update' : 'Next',
+                      ),
+                    ),
             ),
-            label: Text(
-                controller.currentStep.value == 3 ? 'Update' : 'Next'
-            ),
-          )),
-        ],
+          ],
+        ),
       ),
-    ));
+    );
   }
 }

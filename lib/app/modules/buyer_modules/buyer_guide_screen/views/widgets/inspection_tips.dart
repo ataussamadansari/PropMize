@@ -334,37 +334,43 @@ class _InspectionTipsState extends State<InspectionTips> {
   final List<Map<String, dynamic>> tips = [
     {
       'title': 'Construction Quality',
-      'details': 'Bricks, cement quality, plastering check karein. Walls mein cracks ya dampness toh nahi hai. Construction material ka quality inspect karein.',
+      'details':
+          'Bricks, cement quality, plastering check karein. Walls mein cracks ya dampness toh nahi hai. Construction material ka quality inspect karein.',
       'icon': Icons.construction,
       'color': Colors.orange,
     },
     {
       'title': 'Plumbing & Electrical',
-      'details': 'Water pressure, drainage, wiring inspection karein. All taps, pipes, switches aur sockets properly work kar rahe hain ya nahi check karein.',
+      'details':
+          'Water pressure, drainage, wiring inspection karein. All taps, pipes, switches aur sockets properly work kar rahe hain ya nahi check karein.',
       'icon': Icons.plumbing,
       'color': Colors.blue,
     },
     {
       'title': 'Natural Light & Ventilation',
-      'details': 'Har room mein proper light aur air flow dekhein. Windows ka size aur position sufficient natural light provide kar raha hai ya nahi.',
+      'details':
+          'Har room mein proper light aur air flow dekhein. Windows ka size aur position sufficient natural light provide kar raha hai ya nahi.',
       'icon': Icons.light_mode,
       'color': Colors.green,
     },
     {
       'title': 'Neighborhood',
-      'details': 'Surrounding area, neighbors, security check karein. Nearby facilities like hospitals, schools, markets ki availability verify karein.',
+      'details':
+          'Surrounding area, neighbors, security check karein. Nearby facilities like hospitals, schools, markets ki availability verify karein.',
       'icon': Icons.location_city,
       'color': Colors.purple,
     },
     {
       'title': 'Flooring & Tiles',
-      'details': 'Tiles fitting, cracks, flooring quality inspect karein. Floor level check karein aur tiles ke beech gaps ya uneven surfaces dekhein.',
+      'details':
+          'Tiles fitting, cracks, flooring quality inspect karein. Floor level check karein aur tiles ke beech gaps ya uneven surfaces dekhein.',
       'icon': Icons.square_foot,
       'color': Colors.red,
     },
     {
       'title': 'Windows & Doors',
-      'details': 'Proper fitting, locks, and finishing check karein. All windows and doors smoothly open-close ho rahe hain ya nahi test karein.',
+      'details':
+          'Proper fitting, locks, and finishing check karein. All windows and doors smoothly open-close ho rahe hain ya nahi test karein.',
       'icon': Icons.door_back_door,
       'color': Colors.teal,
     },

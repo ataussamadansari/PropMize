@@ -19,7 +19,16 @@ class LeadsController extends GetxController {
   final _allLeads = <Data>[];
   final RxList<Data> filteredLeads = <Data>[].obs;
   final RxString selectedStatus = 'All Statuses'.obs;
-  final RxList<String> statusOptions = <String>['All Statuses', 'New', 'Contacted', 'Converted','Not Interested', 'Interested', 'Lost', 'Rejected'].obs;
+  final RxList<String> statusOptions = <String>[
+    'All Statuses',
+    'New',
+    'Contacted',
+    'Converted',
+    'Not Interested',
+    'Interested',
+    'Lost',
+    'Rejected',
+  ].obs;
   final TextEditingController searchController = TextEditingController();
 
   // ----- Pagination -----
@@ -78,7 +87,10 @@ class LeadsController extends GetxController {
       }
       hasError.value = false;
 
-      final response = await _leadsRepository.getLeads(page: page.value, limit: _limit);
+      final response = await _leadsRepository.getLeads(
+        page: page.value,
+        limit: _limit,
+      );
 
       if (response.success && response.data != null) {
         final newLeads = response.data!.data ?? [];
@@ -110,7 +122,7 @@ class LeadsController extends GetxController {
     final status = selectedStatus.value;
 
     // If no filters, show all leads
-    if(query.isEmpty && status == 'All Statuses') {
+    if (query.isEmpty && status == 'All Statuses') {
       filteredLeads.assignAll(_allLeads);
       return;
     }
@@ -122,7 +134,12 @@ class LeadsController extends GetxController {
     }).toList();
 
     if (status != 'All Statuses') {
-      leads = leads.where((lead) => (lead.status?.toLowerCase() ?? '') == status.toLowerCase()).toList();
+      leads = leads
+          .where(
+            (lead) =>
+                (lead.status?.toLowerCase() ?? '') == status.toLowerCase(),
+          )
+          .toList();
     }
 
     filteredLeads.assignAll(leads);
@@ -147,5 +164,3 @@ class LeadsController extends GetxController {
     super.onClose();
   }
 }
-
-

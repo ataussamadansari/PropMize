@@ -34,41 +34,49 @@ class CustomTextFormFields extends StatelessWidget {
       spacing: 2,
       children: [
         SizedBox(height: 3),
-        Text(label, style: context.textTheme.labelLarge?.copyWith(color: Colors.grey, fontWeight: FontWeight.bold)),
+        Text(
+          label,
+          style: context.textTheme.labelLarge?.copyWith(
+            color: Colors.grey,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         // 👇 Agar enabled hai to TextFormField, warna read-only Text
         enabled
             ? TextFormField(
-          controller: controller,
-          enabled: enabled,
-          obscureText: obscureText,
-          minLines: singleLine ? 1 : maxLine,
-          maxLines: singleLine ? 1 : maxLine,
-          focusNode: focusNode,
-          keyboardType: keyboardType,
-          textInputAction: singleLine
-              ? (nextFocus != null ? TextInputAction.next : TextInputAction.done)
-              : TextInputAction.newline,
-          onFieldSubmitted: (_) {
-            if (nextFocus != null) {
-              FocusScope.of(context).requestFocus(nextFocus);
-            } else {
-              FocusScope.of(context).unfocus();
-            }
-          },
-          decoration: InputDecoration(
-            hintText: hint,
-          ),
-        )
+                controller: controller,
+                enabled: enabled,
+                obscureText: obscureText,
+                minLines: singleLine ? 1 : maxLine,
+                maxLines: singleLine ? 1 : maxLine,
+                focusNode: focusNode,
+                keyboardType: keyboardType,
+                textInputAction: singleLine
+                    ? (nextFocus != null
+                          ? TextInputAction.next
+                          : TextInputAction.done)
+                    : TextInputAction.newline,
+                onFieldSubmitted: (_) {
+                  if (nextFocus != null) {
+                    FocusScope.of(context).requestFocus(nextFocus);
+                  } else {
+                    FocusScope.of(context).unfocus();
+                  }
+                },
+                decoration: InputDecoration(hintText: hint),
+              )
             : Text(
-          controller.text.isEmpty ? hint : controller.text,
-          maxLines: maxLine,
-          overflow: TextOverflow.ellipsis, // jyada hua to ... dikhayega
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: controller.text.isEmpty
-                ? context.textTheme.bodySmall?.color
-                : enabled ? context.textTheme.titleLarge?.color : context.textTheme.bodySmall?.color,
-          ),
-        ),
+                controller.text.isEmpty ? hint : controller.text,
+                maxLines: maxLine,
+                overflow: TextOverflow.ellipsis, // jyada hua to ... dikhayega
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: controller.text.isEmpty
+                      ? context.textTheme.bodySmall?.color
+                      : enabled
+                      ? context.textTheme.titleLarge?.color
+                      : context.textTheme.bodySmall?.color,
+                ),
+              ),
 
         /*TextFormField(
           controller: controller,

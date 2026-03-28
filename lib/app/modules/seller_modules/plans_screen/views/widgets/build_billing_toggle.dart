@@ -5,7 +5,11 @@ import 'package:prop_mize/app/modules/seller_modules/plans_screen/controllers/pl
 class BuildBillingToggle extends GetView<PlansController> {
   final String text;
   final BillingCycle cycle;
-  const BuildBillingToggle({super.key, required this.text, required this.cycle});
+  const BuildBillingToggle({
+    super.key,
+    required this.text,
+    required this.cycle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +24,13 @@ class BuildBillingToggle extends GetView<PlansController> {
           borderRadius: BorderRadius.circular(10),
           boxShadow: isSelected
               ? [
-            BoxShadow(
-              color: Colors.grey.withValues(alpha: 0.2),
-              spreadRadius: 1,
-              blurRadius: 3,
-              offset: const Offset(0, 1),
-            )
-          ]
+                  BoxShadow(
+                    color: Colors.grey.withValues(alpha: 0.2),
+                    spreadRadius: 1,
+                    blurRadius: 3,
+                    offset: const Offset(0, 1),
+                  ),
+                ]
               : [],
         ),
         child: Text(

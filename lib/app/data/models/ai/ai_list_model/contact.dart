@@ -1,10 +1,5 @@
-
 class Contact {
-  Contact({
-    this.name,
-    this.phone,
-    this.whatsapp,
-    this.type,});
+  Contact({this.name, this.phone, this.whatsapp, this.type});
 
   Contact.fromJson(dynamic json) {
     name = json['name'];
@@ -25,5 +20,4 @@ class Contact {
     map['type'] = type;
     return map;
   }
-
 }

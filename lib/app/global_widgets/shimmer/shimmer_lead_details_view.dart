@@ -9,7 +9,6 @@ class ShimmerLeadDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
 
     return Shimmer.fromColors(
       baseColor: Colors.grey[300]!,
@@ -51,11 +50,7 @@ class ShimmerLeadDetailsView extends StatelessWidget {
 
             // --- Buttons Row ---
             Row(
-              children: [
-                _btnWidget(),
-                const SizedBox(width: 12),
-                _btnWidget(),
-              ],
+              children: [_btnWidget(), const SizedBox(width: 12), _btnWidget()],
             ),
           ],
         ),

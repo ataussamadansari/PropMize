@@ -49,7 +49,10 @@ class ShimmerProfileView extends StatelessWidget {
             children: [
               // Edit Button Shimmer
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 4.0,
+                ),
                 child: Shimmer.fromColors(
                   baseColor: Colors.grey.withAlpha(100),
                   highlightColor: Colors.grey.withAlpha(50),
@@ -218,25 +221,17 @@ class ShimmerProfileView extends StatelessWidget {
           // Details Grid
           Row(
             children: [
-              Expanded(
-                child: _buildDetailItemShimmer("Phone"),
-              ),
+              Expanded(child: _buildDetailItemShimmer("Phone")),
               SizedBox(width: 16),
-              Expanded(
-                child: _buildDetailItemShimmer("Role"),
-              ),
+              Expanded(child: _buildDetailItemShimmer("Role")),
             ],
           ),
           SizedBox(height: 12),
           Row(
             children: [
-              Expanded(
-                child: _buildDetailItemShimmer("Status"),
-              ),
+              Expanded(child: _buildDetailItemShimmer("Status")),
               SizedBox(width: 16),
-              Expanded(
-                child: _buildDetailItemShimmer("Member Since"),
-              ),
+              Expanded(child: _buildDetailItemShimmer("Member Since")),
             ],
           ),
         ],

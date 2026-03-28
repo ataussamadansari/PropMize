@@ -14,10 +14,7 @@ mixin AnimationMixin<T extends StatefulWidget> on State<T> {
       vsync: vsync ?? this as TickerProvider,
     );
 
-    animation = CurvedAnimation(
-      parent: controller,
-      curve: curve,
-    );
+    animation = CurvedAnimation(parent: controller, curve: curve);
   }
 
   void play() => controller.forward();

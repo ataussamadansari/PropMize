@@ -24,12 +24,11 @@ class RecentViewedView extends GetView<RecentViewedController> {
         }
 
         // ------------------ LOADING STATE ------------------
-        if (controller.isLoading.value && controller.properties.isEmpty)
-        {
+        if (controller.isLoading.value && controller.properties.isEmpty) {
           return ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              itemCount: 5,
-              itemBuilder: (context, index) => const ShimmerLoader()
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            itemCount: 5,
+            itemBuilder: (context, index) => const ShimmerLoader(),
           );
         }
 
@@ -76,10 +75,7 @@ class RecentViewedView extends GetView<RecentViewedController> {
                   const SizedBox(height: 16),
                   const Text(
                     "No recently viewed properties",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -114,7 +110,8 @@ class RecentViewedView extends GetView<RecentViewedController> {
               return PropertyCardWidget(
                 property: property,
                 controller: controller,
-                onTap: () => controller.navigateToPropertyDetails(property.id ?? ''),
+                onTap: () =>
+                    controller.navigateToPropertyDetails(property.id ?? ''),
               );
             },
           ),
@@ -123,7 +120,6 @@ class RecentViewedView extends GetView<RecentViewedController> {
     );
   }
 }
-
 
 /*
 import 'package:flutter/material.dart';

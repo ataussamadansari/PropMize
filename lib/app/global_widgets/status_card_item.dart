@@ -16,7 +16,8 @@ class StatusCardItem extends StatelessWidget {
       margin: const EdgeInsets.all(4.0),
       decoration: BoxDecoration(
         color: isActive
-            ? Colors.green // ✅ Active ka special color
+            ? Colors
+                  .green // ✅ Active ka special color
             : theme.cardColor, // ✅ Light/Dark dono me auto
         border: Border.all(
           color: colorScheme.outlineVariant, // ✅ Border auto light/dark
@@ -36,8 +37,6 @@ class StatusCardItem extends StatelessWidget {
     );
   }
 }
-
-
 
 /*
 import 'package:flutter/material.dart';

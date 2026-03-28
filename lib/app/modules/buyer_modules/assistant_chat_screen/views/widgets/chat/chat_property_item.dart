@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:prop_mize/app/data/models/ai/ai_list_model/properties.dart';
 
-import '../modules/buyer_modules/assistant_chat_screen/controllers/assistant_chat_controller.dart';
+import '../../../controllers/assistant_chat_controller.dart';
 
 class ChatPropertyItem extends GetView<AssistantChatController> {
   final Properties property;
@@ -14,9 +14,7 @@ class ChatPropertyItem extends GetView<AssistantChatController> {
       onTap: () => controller.goToProductDetails(property.id!),
       child: Card(
         margin: const EdgeInsets.symmetric(vertical: 4),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         elevation: 1,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -24,7 +22,9 @@ class ChatPropertyItem extends GetView<AssistantChatController> {
             // 🔹 Property Image
             if (property.images != null && property.images!.isNotEmpty)
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(6),
+                ),
                 child: Image.network(
                   property.images!.first,
                   height: 150,
@@ -37,15 +37,15 @@ class ChatPropertyItem extends GetView<AssistantChatController> {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: Colors.black.withAlpha(100),
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(6),
+                        ),
                       ),
                       child: const Icon(Icons.broken_image, size: 50),
                     );
                   },
                 ),
               )
-
-
             /*ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
                 child: Image.network(
@@ -61,7 +61,9 @@ class ChatPropertyItem extends GetView<AssistantChatController> {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: Colors.black.withAlpha(100),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(6),
+                  ),
                 ),
                 child: const Icon(Icons.broken_image, size: 50),
               ),
@@ -144,10 +146,7 @@ class ChatPropertyItem extends GetView<AssistantChatController> {
           const SizedBox(width: 4),
           Text(
             text,
-            style: TextStyle(
-              fontSize: 13,
-              color: Colors.grey.shade700,
-            ),
+            style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
           ),
         ],
       ),

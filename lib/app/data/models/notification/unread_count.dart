@@ -1,7 +1,5 @@
 class UnreadCount {
-  UnreadCount({
-      this.success, 
-      this.data,});
+  UnreadCount({this.success, this.data});
 
   UnreadCount.fromJson(dynamic json) {
     success = json['success'];
@@ -18,12 +16,10 @@ class UnreadCount {
     }
     return map;
   }
-
 }
 
 class Data {
-  Data({
-      this.count,});
+  Data({this.count});
 
   Data.fromJson(dynamic json) {
     count = json['count'];
@@ -35,5 +31,4 @@ class Data {
     map['count'] = count;
     return map;
   }
-
 }

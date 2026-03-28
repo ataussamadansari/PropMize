@@ -67,7 +67,8 @@ class PropertyRequestModel {
       "price": price,
       "area": area.toJson(),
       if (buildUpArea != null) "buildUpArea": buildUpArea!.toJson(),
-      if (superBuildUpArea != null) "superBuildUpArea": superBuildUpArea!.toJson(),
+      if (superBuildUpArea != null)
+        "superBuildUpArea": superBuildUpArea!.toJson(),
       "furnished": furnished,
       "age": age,
       "bedrooms": bedrooms,

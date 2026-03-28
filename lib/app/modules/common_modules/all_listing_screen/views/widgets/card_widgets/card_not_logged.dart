@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../controllers/all_listing_controller.dart';
 
 class CardNotLogged extends GetView<AllListingController> {
-
   const CardNotLogged({super.key});
 
   @override
@@ -16,16 +15,18 @@ class CardNotLogged extends GetView<AllListingController> {
       decoration: BoxDecoration(
         border: Border.all(width: 1, color: Colors.orange),
         borderRadius: BorderRadius.circular(8.0),
-        color: Colors.orange.withAlpha(100)
+        color: Colors.orange.withAlpha(100),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(CupertinoIcons.shield, color: Colors.orange),
-          Text('Sign in to view contact details', style: TextStyle(color: Colors.orange),)
+          Text(
+            'Sign in to view contact details',
+            style: TextStyle(color: Colors.orange),
+          ),
         ],
       ),
     );
   }
 }
-
